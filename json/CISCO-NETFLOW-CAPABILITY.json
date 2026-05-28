@@ -1,0 +1,88 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-NETFLOW-MIB": [
+      "NfTopFlowsSortTypes"
+    ],
+    "CISCO-SMI": [
+      "ciscoAgentCapability"
+    ],
+    "INET-ADDRESS-MIB": [
+      "InetAddressType"
+    ],
+    "SNMPv2-CONF": [
+      "AGENT-CAPABILITIES",
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoNetflowCapability": {
+    "name": "ciscoNetflowCapability",
+    "oid": "1.3.6.1.4.1.9.7.407",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2010-11-04 00:01",
+        "description": "Added capability statement ciscoNetflowCapV12R0250SYPCat6kPfc4."
+      },
+      {
+        "revision": "2007-08-24 00:00",
+        "description": "Added ciscoNetflowCapV12R0233SXHPCat6K."
+      },
+      {
+        "revision": "2004-06-21 00:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "ciscoNetflowCapCatOSV08R0401": {
+    "name": "ciscoNetflowCapCatOSV08R0401",
+    "oid": "1.3.6.1.4.1.9.7.407.1",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco CatOS 8.4(1).",
+    "status": "current"
+  },
+  "ciscoNetflowCapV12R0233SXHPCat6K": {
+    "name": "ciscoNetflowCapV12R0233SXHPCat6K",
+    "oid": "1.3.6.1.4.1.9.7.407.2",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(33)SXH on Catalyst 6000/6500\n                         series devices.",
+    "status": "current"
+  },
+  "ciscoNetflowCapV12R0250SYPCat6kPfc4": {
+    "name": "ciscoNetflowCapV12R0250SYPCat6kPfc4",
+    "oid": "1.3.6.1.4.1.9.7.407.3",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(50)SY on Catalyst 6000/6500 \n                    series devices with PFC4 card.",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-NETFLOW-CAPABILITY",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:38 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-NETFLOW-CAPABILITY"
+  }
+}

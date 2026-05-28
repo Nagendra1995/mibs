@@ -1,0 +1,35 @@
+#
+# PySNMP MIB module CISCOSB-1-BONJOUR-SERVICE-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCOSB-1-BONJOUR-SERVICE-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:26 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+switch001, = mibBuilder.importSymbols("CISCOSB-MIB", "switch001")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+ModuleIdentity, TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "ModuleIdentity", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "IpAddress", "MibIdentifier", "Bits")
+DisplayString, TruthValue, RowStatus, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TruthValue", "RowStatus", "TextualConvention")
+rlCustom1BonjourService = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143))
+rlCustom1BonjourService.setRevisions(('2009-03-24 00:00',))
+if mibBuilder.loadTexts: rlCustom1BonjourService.setLastUpdated('200903240000Z')
+if mibBuilder.loadTexts: rlCustom1BonjourService.setOrganization('Cisco Systems, Inc.')
+rlCustom1BonjourServiceTable = MibTable((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1), )
+if mibBuilder.loadTexts: rlCustom1BonjourServiceTable.setStatus('current')
+rlCustom1BonjourServiceEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1, 1), ).setIndexNames((1, "CISCOSB-1-BONJOUR-SERVICE-MIB", "rlCustom1BonjourServiceTypeName"))
+if mibBuilder.loadTexts: rlCustom1BonjourServiceEntry.setStatus('current')
+rlCustom1BonjourServiceTypeName = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1, 1, 1), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(2, 14)))
+if mibBuilder.loadTexts: rlCustom1BonjourServiceTypeName.setStatus('current')
+rlCustom1BonjourServiceTransport = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1, 1, 2), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2))).clone(namedValues=NamedValues(("udp", 1), ("tcp", 2)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlCustom1BonjourServiceTransport.setStatus('current')
+rlCustom1BonjourServicePort = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1, 1, 3), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 65535))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlCustom1BonjourServicePort.setStatus('current')
+rlCustom1BonjourServiceEnable = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1, 1, 4), TruthValue()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlCustom1BonjourServiceEnable.setStatus('current')
+rlCustom1BonjourServiceOptions = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1, 1, 5), Bits().clone(namedValues=NamedValues(("serviceCanBeDeleted", 0), ("serviceCanBeDisabled", 1), ("portCanBeConfigured", 2)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlCustom1BonjourServiceOptions.setStatus('current')
+rlCustom1BonjourServiceStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 143, 1, 1, 6), RowStatus()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlCustom1BonjourServiceStatus.setStatus('current')
+mibBuilder.exportSymbols("CISCOSB-1-BONJOUR-SERVICE-MIB", rlCustom1BonjourServiceTable=rlCustom1BonjourServiceTable, rlCustom1BonjourServiceEnable=rlCustom1BonjourServiceEnable, rlCustom1BonjourServiceOptions=rlCustom1BonjourServiceOptions, rlCustom1BonjourService=rlCustom1BonjourService, rlCustom1BonjourServiceTransport=rlCustom1BonjourServiceTransport, PYSNMP_MODULE_ID=rlCustom1BonjourService, rlCustom1BonjourServiceTypeName=rlCustom1BonjourServiceTypeName, rlCustom1BonjourServicePort=rlCustom1BonjourServicePort, rlCustom1BonjourServiceStatus=rlCustom1BonjourServiceStatus, rlCustom1BonjourServiceEntry=rlCustom1BonjourServiceEntry)

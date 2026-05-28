@@ -1,0 +1,77 @@
+{
+  "imports": {
+    "class": "imports",
+    "BRIDGE-MIB": [
+      "dot1dBridge"
+    ],
+    "HOST-RESOURCES-MIB": [
+      "hostResourcesMibModule"
+    ],
+    "IANAifType-MIB": [
+      "ianaifType"
+    ],
+    "IF-MIB": [
+      "ifMIB"
+    ],
+    "INET-ADDRESS-MIB": [
+      "inetAddressMIB"
+    ],
+    "IP-FORWARD-MIB": [
+      "ipForward"
+    ],
+    "IP-MIB": [
+      "ipMIB"
+    ],
+    "OPENBSD-BASE-MIB": [
+      "openBSD"
+    ],
+    "OPENBSD-CARP-MIB": [
+      "carpMIBObjects"
+    ],
+    "OPENBSD-MEM-MIB": [
+      "memMIBObjects"
+    ],
+    "OPENBSD-PF-MIB": [
+      "pfMIBObjects"
+    ],
+    "OPENBSD-SENSORS-MIB": [
+      "sensorsMIBObjects"
+    ],
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP"
+    ],
+    "SNMPv2-MIB": [
+      "snmpMIB"
+    ],
+    "SNMPv2-SMI": [
+      "MODULE-IDENTITY",
+      "IpAddress",
+      "OBJECT-IDENTITY",
+      "Integer32",
+      "iso",
+      "NOTIFICATION-TYPE",
+      "Bits",
+      "Unsigned32",
+      "TimeTicks",
+      "MibIdentifier",
+      "Gauge32",
+      "Counter32",
+      "Counter64",
+      "OBJECT-TYPE"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/openbsd/OPENBSD-SNMPD-CONF",
+      "Produced by pysmi-1.1.12 at Thu May 28 07:00:03 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "OPENBSD-SNMPD-CONF"
+  }
+}

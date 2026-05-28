@@ -1,0 +1,57 @@
+#
+# PySNMP MIB module CISCO-IPSEC-POLICY-MAP-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-IPSEC-POLICY-MAP-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:22 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+ciscoMgmt, = mibBuilder.importSymbols("CISCO-SMI", "ciscoMgmt")
+ObjectGroup, ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ObjectGroup", "ModuleCompliance", "NotificationGroup")
+TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, ModuleIdentity, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "ModuleIdentity", "IpAddress", "MibIdentifier", "Bits")
+DisplayString, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TextualConvention")
+ciscoIpSecPolMapMIB = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 9, 172))
+if mibBuilder.loadTexts: ciscoIpSecPolMapMIB.setLastUpdated('200008171257Z')
+if mibBuilder.loadTexts: ciscoIpSecPolMapMIB.setOrganization('Tivoli Systems and Cisco Systems')
+ciscoIpSecPolMapMIBObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 172, 1))
+ciscoIpSecPolMapMIBNotifPrefix = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 172, 2))
+ciscoIpSecPolMapMIBConformance = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 172, 3))
+ipSecPhaseOnePolMap = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 1))
+ipSecPhaseTwoPolMap = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2))
+ikePolMapTable = MibTable((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 1, 1), )
+if mibBuilder.loadTexts: ikePolMapTable.setStatus('current')
+ikePolMapEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 1, 1, 1), ).setIndexNames((0, "CISCO-IPSEC-POLICY-MAP-MIB", "ikePolMapTunIndex"))
+if mibBuilder.loadTexts: ikePolMapEntry.setStatus('current')
+ikePolMapTunIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 1, 1, 1, 1), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 2147483647)))
+if mibBuilder.loadTexts: ikePolMapTunIndex.setStatus('current')
+ikePolMapPolicyNum = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 1, 1, 1, 2), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 2147483647))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ikePolMapPolicyNum.setStatus('current')
+ipSecPolMapTable = MibTable((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2, 1), )
+if mibBuilder.loadTexts: ipSecPolMapTable.setStatus('current')
+ipSecPolMapEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2, 1, 1), ).setIndexNames((0, "CISCO-IPSEC-POLICY-MAP-MIB", "ipSecPolMapTunIndex"))
+if mibBuilder.loadTexts: ipSecPolMapEntry.setStatus('current')
+ipSecPolMapTunIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2, 1, 1, 1), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 2147483647)))
+if mibBuilder.loadTexts: ipSecPolMapTunIndex.setStatus('current')
+ipSecPolMapCryptoMapName = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2, 1, 1, 2), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ipSecPolMapCryptoMapName.setStatus('current')
+ipSecPolMapCryptoMapNum = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2, 1, 1, 3), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 2147483647))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ipSecPolMapCryptoMapNum.setStatus('current')
+ipSecPolMapAclString = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2, 1, 1, 4), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ipSecPolMapAclString.setStatus('current')
+ipSecPolMapAceString = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 172, 1, 2, 1, 1, 5), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ipSecPolMapAceString.setStatus('current')
+ipSecPolMapMIBGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 172, 3, 1))
+ipSecPolMapMIBCompliances = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 172, 3, 2))
+ipSecPolMapMIBCompliance = ModuleCompliance((1, 3, 6, 1, 4, 1, 9, 9, 172, 3, 2, 1)).setObjects(("CISCO-IPSEC-POLICY-MAP-MIB", "ipSecPhaseOnePolMapGroup"), ("CISCO-IPSEC-POLICY-MAP-MIB", "ipSecPhaseTwoPolMapGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ipSecPolMapMIBCompliance = ipSecPolMapMIBCompliance.setStatus('current')
+ipSecPhaseOnePolMapGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 9, 9, 172, 3, 1, 1)).setObjects(("CISCO-IPSEC-POLICY-MAP-MIB", "ikePolMapPolicyNum"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ipSecPhaseOnePolMapGroup = ipSecPhaseOnePolMapGroup.setStatus('current')
+ipSecPhaseTwoPolMapGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 9, 9, 172, 3, 1, 2)).setObjects(("CISCO-IPSEC-POLICY-MAP-MIB", "ipSecPolMapCryptoMapName"), ("CISCO-IPSEC-POLICY-MAP-MIB", "ipSecPolMapCryptoMapNum"), ("CISCO-IPSEC-POLICY-MAP-MIB", "ipSecPolMapAclString"), ("CISCO-IPSEC-POLICY-MAP-MIB", "ipSecPolMapAceString"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ipSecPhaseTwoPolMapGroup = ipSecPhaseTwoPolMapGroup.setStatus('current')
+mibBuilder.exportSymbols("CISCO-IPSEC-POLICY-MAP-MIB", ipSecPolMapTable=ipSecPolMapTable, ipSecPolMapAclString=ipSecPolMapAclString, ikePolMapPolicyNum=ikePolMapPolicyNum, ipSecPhaseTwoPolMapGroup=ipSecPhaseTwoPolMapGroup, ipSecPolMapAceString=ipSecPolMapAceString, ipSecPhaseTwoPolMap=ipSecPhaseTwoPolMap, ciscoIpSecPolMapMIBNotifPrefix=ciscoIpSecPolMapMIBNotifPrefix, ipSecPolMapEntry=ipSecPolMapEntry, ciscoIpSecPolMapMIBConformance=ciscoIpSecPolMapMIBConformance, ciscoIpSecPolMapMIBObjects=ciscoIpSecPolMapMIBObjects, ipSecPolMapTunIndex=ipSecPolMapTunIndex, ipSecPolMapMIBCompliances=ipSecPolMapMIBCompliances, ipSecPolMapCryptoMapNum=ipSecPolMapCryptoMapNum, ipSecPhaseOnePolMapGroup=ipSecPhaseOnePolMapGroup, ikePolMapTable=ikePolMapTable, ipSecPolMapMIBCompliance=ipSecPolMapMIBCompliance, ipSecPolMapMIBGroups=ipSecPolMapMIBGroups, PYSNMP_MODULE_ID=ciscoIpSecPolMapMIB, ikePolMapTunIndex=ikePolMapTunIndex, ikePolMapEntry=ikePolMapEntry, ipSecPolMapCryptoMapName=ipSecPolMapCryptoMapName, ciscoIpSecPolMapMIB=ciscoIpSecPolMapMIB, ipSecPhaseOnePolMap=ipSecPhaseOnePolMap)

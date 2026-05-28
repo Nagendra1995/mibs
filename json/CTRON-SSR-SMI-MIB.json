@@ -1,0 +1,64 @@
+{
+  "imports": {
+    "class": "imports",
+    "CTRON-OIDS": [
+      "cabletron"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "MODULE-IDENTITY",
+      "Counter64",
+      "IpAddress",
+      "Counter32",
+      "Bits",
+      "TimeTicks",
+      "OBJECT-TYPE",
+      "Unsigned32",
+      "NOTIFICATION-TYPE",
+      "Gauge32",
+      "OBJECT-IDENTITY",
+      "Integer32",
+      "iso"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ssr": {
+    "name": "ssr",
+    "oid": "1.3.6.1.4.1.52.2501",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2000-07-15 00:00",
+        "description": "Update contact information for Riverstone Networks as this mib is found on the Riverstione RS product line and Enterasys SSR product line."
+      }
+    ]
+  },
+  "ssrMibs": {
+    "name": "ssrMibs",
+    "oid": "1.3.6.1.4.1.52.2501.1",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "ssrTraps": {
+    "name": "ssrTraps",
+    "oid": "1.3.6.1.4.1.52.2501.10",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/enterasys/CTRON-SSR-SMI-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:57:17 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CTRON-SSR-SMI-MIB"
+  }
+}

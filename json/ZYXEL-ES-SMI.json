@@ -1,0 +1,95 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "IpAddress",
+      "TimeTicks",
+      "iso",
+      "MODULE-IDENTITY",
+      "Integer32",
+      "Gauge32",
+      "Bits",
+      "Counter32",
+      "Unsigned32",
+      "MibIdentifier",
+      "Counter64",
+      "OBJECT-IDENTITY",
+      "NOTIFICATION-TYPE",
+      "OBJECT-TYPE",
+      "enterprises"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "zyxel": {
+    "name": "zyxel",
+    "oid": "1.3.6.1.4.1.890",
+    "class": "objectidentity"
+  },
+  "products": {
+    "name": "products",
+    "oid": "1.3.6.1.4.1.890.1",
+    "class": "objectidentity"
+  },
+  "enterpriseSolution": {
+    "name": "enterpriseSolution",
+    "oid": "1.3.6.1.4.1.890.1.15",
+    "class": "moduleidentity"
+  },
+  "esAgentCapability": {
+    "name": "esAgentCapability",
+    "oid": "1.3.6.1.4.1.890.1.15.1",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "esConformance": {
+    "name": "esConformance",
+    "oid": "1.3.6.1.4.1.890.1.15.2",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "esMgmt": {
+    "name": "esMgmt",
+    "oid": "1.3.6.1.4.1.890.1.15.3",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "esProductSpecific": {
+    "name": "esProductSpecific",
+    "oid": "1.3.6.1.4.1.890.1.15.4",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "esPartnerProducts": {
+    "name": "esPartnerProducts",
+    "oid": "1.3.6.1.4.1.890.1.15.5",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "tenders": {
+    "name": "tenders",
+    "oid": "1.3.6.1.4.1.890.1.15.4.4",
+    "class": "objectidentity"
+  },
+  "zyxelNAS": {
+    "name": "zyxelNAS",
+    "oid": "1.3.6.1.4.1.890.1.15.4.4.5",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/zyxel/ZYXEL-ES-SMI",
+      "Produced by pysmi-1.1.12 at Thu May 28 07:02:16 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "ZYXEL-ES-SMI"
+  }
+}

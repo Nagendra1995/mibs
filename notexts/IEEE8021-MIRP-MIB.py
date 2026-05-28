@@ -1,0 +1,52 @@
+#
+# PySNMP MIB module IEEE8021-MIRP-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/standard/iee/IEEE8021-MIRP-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:53:57 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+Integer, ObjectIdentifier, OctetString = mibBuilder.importSymbols("ASN1", "Integer", "ObjectIdentifier", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+SingleValueConstraint, ValueRangeConstraint, ValueSizeConstraint, ConstraintsIntersection, ConstraintsUnion = mibBuilder.importSymbols("ASN1-REFINEMENT", "SingleValueConstraint", "ValueRangeConstraint", "ValueSizeConstraint", "ConstraintsIntersection", "ConstraintsUnion")
+ieee8021BridgeBasePortEntry, = mibBuilder.importSymbols("IEEE8021-BRIDGE-MIB", "ieee8021BridgeBasePortEntry")
+ieee8021PbbBackboneEdgeBridgeObjects, = mibBuilder.importSymbols("IEEE8021-PBB-MIB", "ieee8021PbbBackboneEdgeBridgeObjects")
+IEEE8021BridgePortNumberOrZero, = mibBuilder.importSymbols("IEEE8021-TC-MIB", "IEEE8021BridgePortNumberOrZero")
+VlanIdOrNone, = mibBuilder.importSymbols("Q-BRIDGE-MIB", "VlanIdOrNone")
+NotificationGroup, ObjectGroup, ModuleCompliance = mibBuilder.importSymbols("SNMPv2-CONF", "NotificationGroup", "ObjectGroup", "ModuleCompliance")
+systemGroup, = mibBuilder.importSymbols("SNMPv2-MIB", "systemGroup")
+Counter64, ModuleIdentity, NotificationType, TimeTicks, Unsigned32, IpAddress, MibIdentifier, Integer32, Counter32, iso, Bits, MibScalar, MibTable, MibTableRow, MibTableColumn, Gauge32, ObjectIdentity = mibBuilder.importSymbols("SNMPv2-SMI", "Counter64", "ModuleIdentity", "NotificationType", "TimeTicks", "Unsigned32", "IpAddress", "MibIdentifier", "Integer32", "Counter32", "iso", "Bits", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "Gauge32", "ObjectIdentity")
+TextualConvention, TruthValue, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "TruthValue", "DisplayString")
+ieee8021MirpMib = ModuleIdentity((1, 3, 111, 2, 802, 1, 1, 23))
+ieee8021MirpMib.setRevisions(('2018-06-28 00:00', '2014-12-15 00:00', '2011-04-05 00:00',))
+if mibBuilder.loadTexts: ieee8021MirpMib.setLastUpdated('201806280000Z')
+if mibBuilder.loadTexts: ieee8021MirpMib.setOrganization('IEEE 802.1 Working Group')
+ieee8021MirpV2MIBObjects = MibIdentifier((1, 3, 111, 2, 802, 1, 1, 23, 1))
+ieee8021MirpV2Conformance = MibIdentifier((1, 3, 111, 2, 802, 1, 1, 23, 2))
+ieee8021MirpV2PortTable = MibTable((1, 3, 111, 2, 802, 1, 1, 23, 1, 1), )
+if mibBuilder.loadTexts: ieee8021MirpV2PortTable.setStatus('current')
+ieee8021MirpV2PortEntry = MibTableRow((1, 3, 111, 2, 802, 1, 1, 23, 1, 1, 1), )
+ieee8021BridgeBasePortEntry.registerAugmentions(("IEEE8021-MIRP-MIB", "ieee8021MirpV2PortEntry"))
+ieee8021MirpV2PortEntry.setIndexNames(*ieee8021BridgeBasePortEntry.getIndexNames())
+if mibBuilder.loadTexts: ieee8021MirpV2PortEntry.setStatus('current')
+ieee8021MirpV2PortEnabledStatus = MibTableColumn((1, 3, 111, 2, 802, 1, 1, 23, 1, 1, 1, 1), TruthValue().clone('true')).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: ieee8021MirpV2PortEnabledStatus.setStatus('current')
+ieee8021PbbMirpEnableStatus = MibScalar((1, 3, 111, 2, 802, 1, 1, 9, 1, 1, 1, 7), TruthValue().clone('false')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: ieee8021PbbMirpEnableStatus.setStatus('current')
+ieee8021PbbMirpBvid = MibScalar((1, 3, 111, 2, 802, 1, 1, 9, 1, 1, 1, 8), VlanIdOrNone()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: ieee8021PbbMirpBvid.setStatus('current')
+ieee8021PbbMirpDestSelector = MibScalar((1, 3, 111, 2, 802, 1, 1, 9, 1, 1, 1, 9), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2, 3))).clone(namedValues=NamedValues(("cbpMirpGroup", 1), ("cbpMirpVlan", 2), ("cbpMirpTable", 3))).clone('cbpMirpGroup')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: ieee8021PbbMirpDestSelector.setStatus('current')
+ieee8021PbbMirpPnpEnable = MibScalar((1, 3, 111, 2, 802, 1, 1, 9, 1, 1, 1, 10), TruthValue().clone('true')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: ieee8021PbbMirpPnpEnable.setStatus('current')
+ieee8021PbbMirpPnpPortNumber = MibScalar((1, 3, 111, 2, 802, 1, 1, 9, 1, 1, 1, 11), IEEE8021BridgePortNumberOrZero()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ieee8021PbbMirpPnpPortNumber.setStatus('current')
+ieee8021MirpV2Compliances = MibIdentifier((1, 3, 111, 2, 802, 1, 1, 23, 2, 1))
+ieee8021MirpV2Groups = MibIdentifier((1, 3, 111, 2, 802, 1, 1, 23, 2, 2))
+ieee8021MirpV2ReqdGroup = ObjectGroup((1, 3, 111, 2, 802, 1, 1, 23, 2, 2, 1)).setObjects(("IEEE8021-MIRP-MIB", "ieee8021MirpV2PortEnabledStatus"), ("IEEE8021-MIRP-MIB", "ieee8021PbbMirpEnableStatus"), ("IEEE8021-MIRP-MIB", "ieee8021PbbMirpBvid"), ("IEEE8021-MIRP-MIB", "ieee8021PbbMirpDestSelector"), ("IEEE8021-MIRP-MIB", "ieee8021PbbMirpPnpEnable"), ("IEEE8021-MIRP-MIB", "ieee8021PbbMirpPnpPortNumber"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ieee8021MirpV2ReqdGroup = ieee8021MirpV2ReqdGroup.setStatus('current')
+ieee8021MirpV2BridgeCompliance = ModuleCompliance((1, 3, 111, 2, 802, 1, 1, 23, 2, 1, 1)).setObjects(("SNMPv2-MIB", "systemGroup"), ("IEEE8021-MIRP-MIB", "ieee8021MirpV2ReqdGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ieee8021MirpV2BridgeCompliance = ieee8021MirpV2BridgeCompliance.setStatus('current')
+mibBuilder.exportSymbols("IEEE8021-MIRP-MIB", ieee8021MirpV2PortTable=ieee8021MirpV2PortTable, ieee8021PbbMirpBvid=ieee8021PbbMirpBvid, ieee8021MirpV2BridgeCompliance=ieee8021MirpV2BridgeCompliance, ieee8021PbbMirpPnpEnable=ieee8021PbbMirpPnpEnable, ieee8021MirpV2Groups=ieee8021MirpV2Groups, ieee8021MirpV2Conformance=ieee8021MirpV2Conformance, ieee8021MirpV2Compliances=ieee8021MirpV2Compliances, ieee8021PbbMirpDestSelector=ieee8021PbbMirpDestSelector, ieee8021PbbMirpPnpPortNumber=ieee8021PbbMirpPnpPortNumber, ieee8021MirpV2ReqdGroup=ieee8021MirpV2ReqdGroup, PYSNMP_MODULE_ID=ieee8021MirpMib, ieee8021MirpV2PortEnabledStatus=ieee8021MirpV2PortEnabledStatus, ieee8021MirpMib=ieee8021MirpMib, ieee8021MirpV2PortEntry=ieee8021MirpV2PortEntry, ieee8021MirpV2MIBObjects=ieee8021MirpV2MIBObjects, ieee8021PbbMirpEnableStatus=ieee8021PbbMirpEnableStatus)

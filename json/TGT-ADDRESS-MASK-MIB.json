@@ -1,0 +1,108 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMP-TARGET-MIB": [
+      "snmpTargetAddrEntry"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "OBJECT-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MODULE-IDENTITY",
+      "Counter64",
+      "Counter32",
+      "enterprises",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "OBJECT-IDENTITY",
+      "MibIdentifier",
+      "IpAddress",
+      "Unsigned32",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Bits",
+      "iso",
+      "TimeTicks"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString",
+      "TAddress"
+    ]
+  },
+  "snmpResearch": {
+    "name": "snmpResearch",
+    "oid": "1.3.6.1.4.1.99",
+    "class": "objectidentity"
+  },
+  "snmpResearchMIBs": {
+    "name": "snmpResearchMIBs",
+    "oid": "1.3.6.1.4.1.99.12",
+    "class": "objectidentity"
+  },
+  "tgtAddressMaskMIB": {
+    "name": "tgtAddressMaskMIB",
+    "oid": "1.3.6.1.4.1.99.12.36",
+    "class": "moduleidentity"
+  },
+  "tgtAddressMaskObjects": {
+    "name": "tgtAddressMaskObjects",
+    "oid": "1.3.6.1.4.1.99.12.36.1",
+    "class": "objectidentity"
+  },
+  "tgtAddressMaskConformance": {
+    "name": "tgtAddressMaskConformance",
+    "oid": "1.3.6.1.4.1.99.12.36.3",
+    "class": "objectidentity"
+  },
+  "tgtAddressMaskTable": {
+    "name": "tgtAddressMaskTable",
+    "oid": "1.3.6.1.4.1.99.12.36.1.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "tgtAddressMaskEntry": {
+    "name": "tgtAddressMaskEntry",
+    "oid": "1.3.6.1.4.1.99.12.36.1.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "augmention": {
+      "name": "tgtAddressMaskEntry",
+      "module": "TGT-ADDRESS-MASK-MIB",
+      "object": "snmpTargetAddrEntry"
+    },
+    "status": "current"
+  },
+  "tgtAddressMask": {
+    "name": "tgtAddressMask",
+    "oid": "1.3.6.1.4.1.99.12.36.1.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "TAddress",
+      "class": "type"
+    },
+    "default": {
+      "default": {
+        "value": "",
+        "format": "hex"
+      }
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/audiocodes/TGT-ADDRESS-MASK-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:55:12 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "TGT-ADDRESS-MASK-MIB"
+  }
+}

@@ -1,0 +1,36 @@
+#
+# PySNMP MIB module CISCO-DMN-DSG-PRODUCTION-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-DMN-DSG-PRODUCTION-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:27 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+ciscoDSGUtilities, = mibBuilder.importSymbols("CISCO-DMN-DSG-ROOT-MIB", "ciscoDSGUtilities")
+ObjectGroup, ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ObjectGroup", "ModuleCompliance", "NotificationGroup")
+TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, ModuleIdentity, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "ModuleIdentity", "IpAddress", "MibIdentifier", "Bits")
+DisplayString, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TextualConvention")
+ciscoDSGProd = ModuleIdentity((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21))
+ciscoDSGProd.setRevisions(('2010-08-24 07:00', '2009-12-20 12:00',))
+if mibBuilder.loadTexts: ciscoDSGProd.setLastUpdated('201008240700Z')
+if mibBuilder.loadTexts: ciscoDSGProd.setOrganization('Cisco Systems, Inc.')
+prodInfo = MibIdentifier((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1))
+prodHostName = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 1), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 14))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: prodHostName.setStatus('current')
+prodTrackingId = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 2), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 12))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: prodTrackingId.setStatus('current')
+prodModelNo = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 3), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 49))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: prodModelNo.setStatus('current')
+prodModelName = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 4), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 49))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: prodModelName.setStatus('current')
+prodCatalogNo = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 5), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 49))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: prodCatalogNo.setStatus('current')
+prodCustomerCode = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 6), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 49))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: prodCustomerCode.setStatus('current')
+prodLimitVer = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 7), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 49))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: prodLimitVer.setStatus('current')
+prodFPGADesignation = MibScalar((1, 3, 6, 1, 4, 1, 1429, 2, 2, 5, 21, 1, 8), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 0))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: prodFPGADesignation.setStatus('current')
+mibBuilder.exportSymbols("CISCO-DMN-DSG-PRODUCTION-MIB", ciscoDSGProd=ciscoDSGProd, prodFPGADesignation=prodFPGADesignation, prodCatalogNo=prodCatalogNo, prodInfo=prodInfo, prodModelName=prodModelName, PYSNMP_MODULE_ID=ciscoDSGProd, prodHostName=prodHostName, prodTrackingId=prodTrackingId, prodCustomerCode=prodCustomerCode, prodLimitVer=prodLimitVer, prodModelNo=prodModelNo)

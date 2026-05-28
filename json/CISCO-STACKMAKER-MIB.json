@@ -1,0 +1,197 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-SMI": [
+      "ciscoMgmt"
+    ],
+    "SNMPv2-CONF": [
+      "OBJECT-GROUP",
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "IpAddress",
+      "OBJECT-IDENTITY",
+      "OBJECT-TYPE",
+      "Gauge32",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoStackMakerMIB": {
+    "name": "ciscoStackMakerMIB",
+    "oid": "1.3.6.1.4.1.9.9.59",
+    "class": "moduleidentity"
+  },
+  "ciscoStackMakerMIBObjects": {
+    "name": "ciscoStackMakerMIBObjects",
+    "oid": "1.3.6.1.4.1.9.9.59.1",
+    "class": "objectidentity"
+  },
+  "ciscoStackMakerConf": {
+    "name": "ciscoStackMakerConf",
+    "oid": "1.3.6.1.4.1.9.9.59.1.1",
+    "class": "objectidentity"
+  },
+  "csmStackName": {
+    "name": "csmStackName",
+    "oid": "1.3.6.1.4.1.9.9.59.1.1.1",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "DisplayString",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 0,
+            "max": 32
+          }
+        ]
+      }
+    },
+    "maxaccess": "read-write",
+    "status": "current"
+  },
+  "csmClearStackTable": {
+    "name": "csmClearStackTable",
+    "oid": "1.3.6.1.4.1.9.9.59.1.1.2",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "clearTable": 1,
+          "noClearTable": 2
+        }
+      }
+    },
+    "maxaccess": "read-write",
+    "status": "current"
+  },
+  "csmStackTable": {
+    "name": "csmStackTable",
+    "oid": "1.3.6.1.4.1.9.9.59.1.1.3",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "csmStackEntry": {
+    "name": "csmStackEntry",
+    "oid": "1.3.6.1.4.1.9.9.59.1.1.3.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "indices": [
+      {
+        "module": "CISCO-STACKMAKER-MIB",
+        "object": "csmStackIndex",
+        "implied": 0
+      }
+    ],
+    "status": "current"
+  },
+  "csmStackIndex": {
+    "name": "csmStackIndex",
+    "oid": "1.3.6.1.4.1.9.9.59.1.1.3.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "range": [
+          {
+            "min": 1,
+            "max": 32
+          }
+        ]
+      }
+    },
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "csmStackIpAddress": {
+    "name": "csmStackIpAddress",
+    "oid": "1.3.6.1.4.1.9.9.59.1.1.3.1.2",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "IpAddress",
+      "class": "type"
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "ciscoStackMakerMIBConformance": {
+    "name": "ciscoStackMakerMIBConformance",
+    "oid": "1.3.6.1.4.1.9.9.59.3",
+    "class": "objectidentity"
+  },
+  "ciscoStackMakerMIBCompliances": {
+    "name": "ciscoStackMakerMIBCompliances",
+    "oid": "1.3.6.1.4.1.9.9.59.3.1",
+    "class": "objectidentity"
+  },
+  "ciscoStackMakerMIBGroups": {
+    "name": "ciscoStackMakerMIBGroups",
+    "oid": "1.3.6.1.4.1.9.9.59.3.2",
+    "class": "objectidentity"
+  },
+  "ciscoStackMakerMIBCompliance": {
+    "name": "ciscoStackMakerMIBCompliance",
+    "oid": "1.3.6.1.4.1.9.9.59.3.1.1",
+    "class": "modulecompliance",
+    "modulecompliance": [
+      {
+        "object": "ciscoStackMakerBasicGroup",
+        "module": "CISCO-STACKMAKER-MIB"
+      }
+    ],
+    "status": "current"
+  },
+  "ciscoStackMakerBasicGroup": {
+    "name": "ciscoStackMakerBasicGroup",
+    "oid": "1.3.6.1.4.1.9.9.59.3.2.1",
+    "class": "objectgroup",
+    "objects": [
+      {
+        "module": "CISCO-STACKMAKER-MIB",
+        "object": "csmStackName"
+      },
+      {
+        "module": "CISCO-STACKMAKER-MIB",
+        "object": "csmClearStackTable"
+      },
+      {
+        "module": "CISCO-STACKMAKER-MIB",
+        "object": "csmStackIpAddress"
+      }
+    ],
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-STACKMAKER-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:38 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-STACKMAKER-MIB"
+  }
+}

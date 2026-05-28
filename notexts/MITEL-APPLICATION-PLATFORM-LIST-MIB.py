@@ -1,0 +1,37 @@
+#
+# PySNMP MIB module MITEL-APPLICATION-PLATFORM-LIST-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/mitel/MITEL-APPLICATION-PLATFORM-LIST-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:59:37 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+ObjectIdentifier, OctetString, Integer = mibBuilder.importSymbols("ASN1", "ObjectIdentifier", "OctetString", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueRangeConstraint, ConstraintsIntersection, SingleValueConstraint, ValueSizeConstraint, ConstraintsUnion = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueRangeConstraint", "ConstraintsIntersection", "SingleValueConstraint", "ValueSizeConstraint", "ConstraintsUnion")
+mitelIdentification, = mibBuilder.importSymbols("MITEL-MIB", "mitelIdentification")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+Gauge32, iso, TimeTicks, IpAddress, MibIdentifier, Counter32, Counter64, NotificationType, Unsigned32, Bits, ModuleIdentity, ObjectIdentity, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn = mibBuilder.importSymbols("SNMPv2-SMI", "Gauge32", "iso", "TimeTicks", "IpAddress", "MibIdentifier", "Counter32", "Counter64", "NotificationType", "Unsigned32", "Bits", "ModuleIdentity", "ObjectIdentity", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn")
+DisplayString, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TextualConvention")
+mitelIdApplicationPlatforms = ModuleIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6))
+mitelIdApplicationPlatforms.setRevisions(('2014-02-11 12:00', '2006-08-10 00:00', '2005-08-24 21:34',))
+if mibBuilder.loadTexts: mitelIdApplicationPlatforms.setLastUpdated('201402111200Z')
+if mibBuilder.loadTexts: mitelIdApplicationPlatforms.setOrganization('MITEL Networks Corporation')
+mitelIdAppPlatManagementApplicationServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 1))
+if mibBuilder.loadTexts: mitelIdAppPlatManagementApplicationServer.setStatus('current')
+mitelIdAppPlatLXTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 2))
+if mibBuilder.loadTexts: mitelIdAppPlatLXTelephonyServer.setStatus('current')
+mitelIdAppPlatMXTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 3))
+if mibBuilder.loadTexts: mitelIdAppPlatMXTelephonyServer.setStatus('current')
+mitelIdAppPlatCXTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 4))
+if mibBuilder.loadTexts: mitelIdAppPlatCXTelephonyServer.setStatus('current')
+mitelIdAppPlatCXiTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 5))
+if mibBuilder.loadTexts: mitelIdAppPlatCXiTelephonyServer.setStatus('current')
+mitelIdAppPlatLiteTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 6))
+if mibBuilder.loadTexts: mitelIdAppPlatLiteTelephonyServer.setStatus('current')
+mitelIdAppPlatMXeTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 7))
+if mibBuilder.loadTexts: mitelIdAppPlatMXeTelephonyServer.setStatus('current')
+mitelIdAppPlatAXTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 8))
+if mibBuilder.loadTexts: mitelIdAppPlatAXTelephonyServer.setStatus('current')
+mitelIdAppPlatMXTTelephonyServer = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 1, 6, 9))
+if mibBuilder.loadTexts: mitelIdAppPlatMXTTelephonyServer.setStatus('current')
+mibBuilder.exportSymbols("MITEL-APPLICATION-PLATFORM-LIST-MIB", mitelIdAppPlatMXTelephonyServer=mitelIdAppPlatMXTelephonyServer, mitelIdAppPlatLiteTelephonyServer=mitelIdAppPlatLiteTelephonyServer, mitelIdAppPlatLXTelephonyServer=mitelIdAppPlatLXTelephonyServer, PYSNMP_MODULE_ID=mitelIdApplicationPlatforms, mitelIdApplicationPlatforms=mitelIdApplicationPlatforms, mitelIdAppPlatCXTelephonyServer=mitelIdAppPlatCXTelephonyServer, mitelIdAppPlatMXTTelephonyServer=mitelIdAppPlatMXTTelephonyServer, mitelIdAppPlatManagementApplicationServer=mitelIdAppPlatManagementApplicationServer, mitelIdAppPlatCXiTelephonyServer=mitelIdAppPlatCXiTelephonyServer, mitelIdAppPlatMXeTelephonyServer=mitelIdAppPlatMXeTelephonyServer, mitelIdAppPlatAXTelephonyServer=mitelIdAppPlatAXTelephonyServer)

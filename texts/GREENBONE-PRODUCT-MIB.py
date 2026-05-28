@@ -1,0 +1,63 @@
+#
+# PySNMP MIB module GREENBONE-PRODUCT-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/greenbone/GREENBONE-PRODUCT-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:57:50 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+ObjectIdentifier, OctetString, Integer = mibBuilder.importSymbols("ASN1", "ObjectIdentifier", "OctetString", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+SingleValueConstraint, ConstraintsUnion, ValueRangeConstraint, ValueSizeConstraint, ConstraintsIntersection = mibBuilder.importSymbols("ASN1-REFINEMENT", "SingleValueConstraint", "ConstraintsUnion", "ValueRangeConstraint", "ValueSizeConstraint", "ConstraintsIntersection")
+ModuleCompliance, ObjectGroup, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "ObjectGroup", "NotificationGroup")
+ObjectIdentity, Unsigned32, Integer32, NotificationType, Counter64, Gauge32, Bits, iso, TimeTicks, Counter32, ModuleIdentity, IpAddress, MibIdentifier, MibScalar, MibTable, MibTableRow, MibTableColumn, enterprises = mibBuilder.importSymbols("SNMPv2-SMI", "ObjectIdentity", "Unsigned32", "Integer32", "NotificationType", "Counter64", "Gauge32", "Bits", "iso", "TimeTicks", "Counter32", "ModuleIdentity", "IpAddress", "MibIdentifier", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "enterprises")
+DisplayString, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TextualConvention")
+greenboneProduct = ModuleIdentity((1, 3, 6, 1, 4, 1, 35847, 1))
+greenboneProduct.setRevisions(('2017-05-15 00:01', '2015-01-06 00:01', '2014-12-31 00:01', '2012-03-26 00:01',))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    if mibBuilder.loadTexts: greenboneProduct.setRevisionsDescriptions(('Updated CONTACT-INFO', 'Updated CONTACT-INFO', 'Adjustments to IMPORTS and MODULE-IDENTITY', 'First Draft',))
+if mibBuilder.loadTexts: greenboneProduct.setLastUpdated('201705150001Z')
+if mibBuilder.loadTexts: greenboneProduct.setOrganization('Greenbone Networks GmbH')
+if mibBuilder.loadTexts: greenboneProduct.setContactInfo('Customer Support\n\n         Greenbone Networks GmbH\n         Neumarkt 12\n         49074 Osnabrueck\n         Germany\n\n         Tel: +49-541-760278-0\n         E-mail: support@greenbone.net\n         HTTPS://support.greenbone.net')
+if mibBuilder.loadTexts: greenboneProduct.setDescription('Information on the running Greenbone Product.')
+productName = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 1), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: productName.setStatus('current')
+if mibBuilder.loadTexts: productName.setDescription('Name of the Greenbone Product.')
+productHardware = MibIdentifier((1, 3, 6, 1, 4, 1, 35847, 1, 2))
+productSoftware = MibIdentifier((1, 3, 6, 1, 4, 1, 35847, 1, 3))
+productGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 35847, 1, 4))
+hwName = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 2, 1), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: hwName.setStatus('current')
+if mibBuilder.loadTexts: hwName.setDescription('Name of the Greenbone Product Hardware.')
+swName = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 3, 1), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: swName.setStatus('current')
+if mibBuilder.loadTexts: swName.setDescription('Name of the Greenbone Product Software.')
+swVersion = MibIdentifier((1, 3, 6, 1, 4, 1, 35847, 1, 3, 2))
+swVersionString = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 3, 2, 1), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: swVersionString.setStatus('current')
+if mibBuilder.loadTexts: swVersionString.setDescription('Version String for the Greenbone Product Software.')
+swVersionMajor = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 3, 2, 2), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: swVersionMajor.setStatus('current')
+if mibBuilder.loadTexts: swVersionMajor.setDescription('Major Version of the Greenbone Product Software.')
+swVersionMinor = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 3, 2, 3), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: swVersionMinor.setStatus('current')
+if mibBuilder.loadTexts: swVersionMinor.setDescription('Minor Version of the Greenbone Product Software.')
+swVersionPatch = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 3, 2, 4), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: swVersionPatch.setStatus('current')
+if mibBuilder.loadTexts: swVersionPatch.setDescription('Patchlevel Version of the Greenbone Product Software.')
+swVersionRevision = MibScalar((1, 3, 6, 1, 4, 1, 35847, 1, 3, 2, 5), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: swVersionRevision.setStatus('current')
+if mibBuilder.loadTexts: swVersionRevision.setDescription('Revision of the Greenbone Product Software.')
+greenboneProductGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 35847, 1, 4, 1)).setObjects(("GREENBONE-PRODUCT-MIB", "productName"), ("GREENBONE-PRODUCT-MIB", "hwName"), ("GREENBONE-PRODUCT-MIB", "swName"), ("GREENBONE-PRODUCT-MIB", "swVersionString"), ("GREENBONE-PRODUCT-MIB", "swVersionMajor"), ("GREENBONE-PRODUCT-MIB", "swVersionMinor"), ("GREENBONE-PRODUCT-MIB", "swVersionPatch"), ("GREENBONE-PRODUCT-MIB", "swVersionRevision"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    greenboneProductGroup = greenboneProductGroup.setStatus('current')
+if mibBuilder.loadTexts: greenboneProductGroup.setDescription('All objects relating to the Greenbone Product.')
+greenboneProductHWGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 35847, 1, 4, 2)).setObjects(("GREENBONE-PRODUCT-MIB", "hwName"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    greenboneProductHWGroup = greenboneProductHWGroup.setStatus('current')
+if mibBuilder.loadTexts: greenboneProductHWGroup.setDescription('Objects relating to the Greenbone Product Hardware.')
+greenboneProductSWGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 35847, 1, 4, 3)).setObjects(("GREENBONE-PRODUCT-MIB", "swName"), ("GREENBONE-PRODUCT-MIB", "swVersionString"), ("GREENBONE-PRODUCT-MIB", "swVersionMajor"), ("GREENBONE-PRODUCT-MIB", "swVersionMinor"), ("GREENBONE-PRODUCT-MIB", "swVersionPatch"), ("GREENBONE-PRODUCT-MIB", "swVersionRevision"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    greenboneProductSWGroup = greenboneProductSWGroup.setStatus('current')
+if mibBuilder.loadTexts: greenboneProductSWGroup.setDescription('Objects relating to the Greenbone Product Software.')
+mibBuilder.exportSymbols("GREENBONE-PRODUCT-MIB", swVersionMajor=swVersionMajor, swVersionMinor=swVersionMinor, swName=swName, productSoftware=productSoftware, greenboneProductGroup=greenboneProductGroup, greenboneProductHWGroup=greenboneProductHWGroup, hwName=hwName, productGroups=productGroups, swVersionPatch=swVersionPatch, swVersionRevision=swVersionRevision, greenboneProduct=greenboneProduct, swVersion=swVersion, greenboneProductSWGroup=greenboneProductSWGroup, productName=productName, swVersionString=swVersionString, productHardware=productHardware, PYSNMP_MODULE_ID=greenboneProduct)

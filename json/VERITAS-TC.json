@@ -1,0 +1,128 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "Counter32",
+      "Gauge32",
+      "OBJECT-IDENTITY",
+      "MibIdentifier",
+      "enterprises",
+      "Bits",
+      "OBJECT-TYPE",
+      "NOTIFICATION-TYPE",
+      "MODULE-IDENTITY",
+      "TimeTicks",
+      "Integer32",
+      "Opaque",
+      "Unsigned32",
+      "IpAddress",
+      "iso",
+      "Counter64"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ],
+    "VERITAS-REG": [
+      "veritasModules"
+    ]
+  },
+  "veritastc": {
+    "name": "veritastc",
+    "oid": "1.3.6.1.4.1.1302.5.2",
+    "class": "moduleidentity"
+  },
+  "Float": {
+    "name": "Float",
+    "class": "textualconvention",
+    "type": {
+      "type": "Opaque",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 7,
+            "max": 7
+          }
+        ]
+      }
+    },
+    "status": "current"
+  },
+  "Utf8StringLong": {
+    "name": "Utf8StringLong",
+    "class": "textualconvention",
+    "type": {
+      "type": "OCTET STRING",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 0,
+            "max": 65535
+          }
+        ]
+      }
+    },
+    "displayhint": "65535t",
+    "status": "current"
+  },
+  "Utf8StringShort": {
+    "name": "Utf8StringShort",
+    "class": "textualconvention",
+    "type": {
+      "type": "OCTET STRING",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 0,
+            "max": 255
+          }
+        ]
+      }
+    },
+    "displayhint": "255t",
+    "status": "current"
+  },
+  "Uint64ReadOnly": {
+    "name": "Uint64ReadOnly",
+    "class": "textualconvention",
+    "type": {
+      "type": "Counter64",
+      "class": "type"
+    },
+    "status": "current"
+  },
+  "Int64ReadWrite": {
+    "name": "Int64ReadWrite",
+    "class": "textualconvention",
+    "type": {
+      "type": "OCTET STRING",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 0,
+            "max": 21
+          }
+        ]
+      }
+    },
+    "displayhint": "21a",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/veritas/VERITAS-TC",
+      "Produced by pysmi-1.1.12 at Thu May 28 07:01:53 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "VERITAS-TC"
+  }
+}

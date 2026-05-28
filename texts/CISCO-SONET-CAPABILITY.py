@@ -1,0 +1,48 @@
+#
+# PySNMP MIB module CISCO-SONET-CAPABILITY (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-SONET-CAPABILITY
+# Produced by pysmi-1.1.12 at Thu May 28 06:57:32 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+Integer, ObjectIdentifier, OctetString = mibBuilder.importSymbols("ASN1", "Integer", "ObjectIdentifier", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueSizeConstraint, SingleValueConstraint, ConstraintsUnion, ConstraintsIntersection, ValueRangeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueSizeConstraint", "SingleValueConstraint", "ConstraintsUnion", "ConstraintsIntersection", "ValueRangeConstraint")
+ciscoAgentCapability, = mibBuilder.importSymbols("CISCO-SMI", "ciscoAgentCapability")
+NotificationGroup, AgentCapabilities, ModuleCompliance = mibBuilder.importSymbols("SNMPv2-CONF", "NotificationGroup", "AgentCapabilities", "ModuleCompliance")
+Integer32, IpAddress, Bits, iso, MibScalar, MibTable, MibTableRow, MibTableColumn, Gauge32, ObjectIdentity, MibIdentifier, Counter64, NotificationType, ModuleIdentity, Unsigned32, Counter32, TimeTicks = mibBuilder.importSymbols("SNMPv2-SMI", "Integer32", "IpAddress", "Bits", "iso", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "Gauge32", "ObjectIdentity", "MibIdentifier", "Counter64", "NotificationType", "ModuleIdentity", "Unsigned32", "Counter32", "TimeTicks")
+TextualConvention, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "DisplayString")
+ciscoSonetCapability = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 7, 266))
+ciscoSonetCapability.setRevisions(('2004-02-19 00:00', '2003-03-11 00:00', '2002-03-12 00:00',))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    if mibBuilder.loadTexts: ciscoSonetCapability.setRevisionsDescriptions(('Added ciscoSonetCapabilityV5R00.', 'Added ciscoSonetCapabilityV4R00 for modules:\n         10 Gig. ATM Switch Service Module(AXSM-XG),\n         AXSM Service Module Enhanced(AXSM-E) and \n         Processor Switch Module Enhanced(PXM1E)\n         controller card.', 'Initial version of this MIB module.',))
+if mibBuilder.loadTexts: ciscoSonetCapability.setLastUpdated('200402190000Z')
+if mibBuilder.loadTexts: ciscoSonetCapability.setOrganization('Cisco Systems, Inc.')
+if mibBuilder.loadTexts: ciscoSonetCapability.setContactInfo('   Cisco Systems\n                        Customer Service\n                        \n                        Postal: 170 West Tasman Drive\n                                San Jose, CA  95134\n                                USA\n                        \n                           Tel: +1 800 553-NETS\n                        \n                        E-mail: cs-snmp@cisco.com')
+if mibBuilder.loadTexts: ciscoSonetCapability.setDescription('Agent capabilities for SONET-MIB(RFC 2558).\n \n          ciscoSonetCapabilityAxsmV2R01 for AXSM module.\n\n          ciscoSonetCapabilitySrmeV3R00 for SRME module.\n\n          ciscoSonetCapabilityAxsmxgV4R00 for AXSM-XG module.\n\n          ciscoSonetCapabilityV5R00 for VXSM, SRME and MPSM module.')
+ciscoSonetCapabilityAxsmV2R0100 = AgentCapabilities((1, 3, 6, 1, 4, 1, 9, 7, 266, 1))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilityAxsmV2R0100 = ciscoSonetCapabilityAxsmV2R0100.setProductRelease('MGX8850 Release 2.1.00')
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilityAxsmV2R0100 = ciscoSonetCapabilityAxsmV2R0100.setStatus('current')
+if mibBuilder.loadTexts: ciscoSonetCapabilityAxsmV2R0100.setDescription('Sonet MIB Capabilities for Following Service\n                      Modules:\n                        ATM Switch Service Module(AXSM)\n                        AXSM Enhanced(AXSM-E).')
+ciscoSonetCapabilitySrmeV3R00 = AgentCapabilities((1, 3, 6, 1, 4, 1, 9, 7, 266, 2))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilitySrmeV3R00 = ciscoSonetCapabilitySrmeV3R00.setProductRelease('MGX8850 Release 3.00')
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilitySrmeV3R00 = ciscoSonetCapabilitySrmeV3R00.setStatus('current')
+if mibBuilder.loadTexts: ciscoSonetCapabilitySrmeV3R00.setDescription('Sonet MIB Capabilities for Service\n                         Resource Module Enhanced(SRME) module.')
+ciscoSonetCapabilityV4R00 = AgentCapabilities((1, 3, 6, 1, 4, 1, 9, 7, 266, 3))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilityV4R00 = ciscoSonetCapabilityV4R00.setProductRelease('MGX8950  and MGX8850 Release 4.0.00')
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilityV4R00 = ciscoSonetCapabilityV4R00.setStatus('current')
+if mibBuilder.loadTexts: ciscoSonetCapabilityV4R00.setDescription('Sonet MIB Capabilities for Service Module:\n                      10 Gig. ATM Switch Service Module(AXSM-XG),\n                      AXSM Service Module Enhanced(AXSM-E) and \n                      Processor Switch Module Enhanced(PXM1E)\n                      controller card.')
+ciscoSonetCapabilityV5R00 = AgentCapabilities((1, 3, 6, 1, 4, 1, 9, 7, 266, 4))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilityV5R00 = ciscoSonetCapabilityV5R00.setProductRelease('MGX8850 Release 5.0.0')
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoSonetCapabilityV5R00 = ciscoSonetCapabilityV5R00.setStatus('current')
+if mibBuilder.loadTexts: ciscoSonetCapabilityV5R00.setDescription('Sonet MIB capabilities for Voice Switch \n                          Service Module(VXSM), SRME and MPSM in \n                          release 5.0.0')
+mibBuilder.exportSymbols("CISCO-SONET-CAPABILITY", PYSNMP_MODULE_ID=ciscoSonetCapability, ciscoSonetCapabilityV4R00=ciscoSonetCapabilityV4R00, ciscoSonetCapabilityV5R00=ciscoSonetCapabilityV5R00, ciscoSonetCapability=ciscoSonetCapability, ciscoSonetCapabilitySrmeV3R00=ciscoSonetCapabilitySrmeV3R00, ciscoSonetCapabilityAxsmV2R0100=ciscoSonetCapabilityAxsmV2R0100)

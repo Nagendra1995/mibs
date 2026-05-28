@@ -1,0 +1,37 @@
+#
+# PySNMP MIB module CISCOSB-openflow-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCOSB-openflow-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:57:30 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+Integer, ObjectIdentifier, OctetString = mibBuilder.importSymbols("ASN1", "Integer", "ObjectIdentifier", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueSizeConstraint, SingleValueConstraint, ConstraintsUnion, ConstraintsIntersection, ValueRangeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueSizeConstraint", "SingleValueConstraint", "ConstraintsUnion", "ConstraintsIntersection", "ValueRangeConstraint")
+switch001, = mibBuilder.importSymbols("CISCOSB-MIB", "switch001")
+NotificationGroup, ModuleCompliance = mibBuilder.importSymbols("SNMPv2-CONF", "NotificationGroup", "ModuleCompliance")
+IpAddress, Integer32, iso, Bits, MibScalar, MibTable, MibTableRow, MibTableColumn, Gauge32, ObjectIdentity, MibIdentifier, Counter64, NotificationType, ModuleIdentity, Unsigned32, Counter32, TimeTicks = mibBuilder.importSymbols("SNMPv2-SMI", "IpAddress", "Integer32", "iso", "Bits", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "Gauge32", "ObjectIdentity", "MibIdentifier", "Counter64", "NotificationType", "ModuleIdentity", "Unsigned32", "Counter32", "TimeTicks")
+RowStatus, DateAndTime, TruthValue, TimeStamp, TextualConvention, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "RowStatus", "DateAndTime", "TruthValue", "TimeStamp", "TextualConvention", "DisplayString")
+rlOpenFlow = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319))
+rlOpenFlowSupported = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319, 1), TruthValue()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlOpenFlowSupported.setStatus('current')
+if mibBuilder.loadTexts: rlOpenFlowSupported.setDescription('Open Flow support in the switch.')
+rlOpenFlowTcpPort = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319, 2), Integer32().clone(6633)).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlOpenFlowTcpPort.setStatus('current')
+if mibBuilder.loadTexts: rlOpenFlowTcpPort.setDescription('Open Flow TCP port.')
+rlOpenFlowServerIpAddr = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319, 3), IpAddress().clone(hexValue="00000000")).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlOpenFlowServerIpAddr.setStatus('current')
+if mibBuilder.loadTexts: rlOpenFlowServerIpAddr.setDescription('Open Flow server IP address.')
+rlOpenFlowProtocolType = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319, 4), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(0, 1))).clone(namedValues=NamedValues(("tcp", 0), ("tls", 1))).clone('tcp')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlOpenFlowProtocolType.setStatus('current')
+if mibBuilder.loadTexts: rlOpenFlowProtocolType.setDescription('OpenFlow protocol. tls or tcp.\n                     The default value is tcp.')
+rlOpenFlowDefaultForwardAction = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319, 5), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(0, 1, 2))).clone(namedValues=NamedValues(("forward", 0), ("drop", 1), ("toController", 2))).clone('forward')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlOpenFlowDefaultForwardAction.setStatus('current')
+if mibBuilder.loadTexts: rlOpenFlowDefaultForwardAction.setDescription('OpenFlow Forward Action to controller.\n                     forward, drop or toController.\n                     The default value is forward.')
+rlOpenFlowEnable = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319, 6), TruthValue()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlOpenFlowEnable.setStatus('current')
+if mibBuilder.loadTexts: rlOpenFlowEnable.setDescription('OpenFlow global enable mode.')
+rlOpenFlowEnableAfterReset = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 319, 7), TruthValue().clone('false')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlOpenFlowEnableAfterReset.setStatus('current')
+if mibBuilder.loadTexts: rlOpenFlowEnableAfterReset.setDescription('OpenFlow global enable mode after reset.')
+mibBuilder.exportSymbols("CISCOSB-openflow-MIB", rlOpenFlowDefaultForwardAction=rlOpenFlowDefaultForwardAction, rlOpenFlow=rlOpenFlow, rlOpenFlowSupported=rlOpenFlowSupported, rlOpenFlowEnable=rlOpenFlowEnable, rlOpenFlowProtocolType=rlOpenFlowProtocolType, rlOpenFlowServerIpAddr=rlOpenFlowServerIpAddr, rlOpenFlowEnableAfterReset=rlOpenFlowEnableAfterReset, rlOpenFlowTcpPort=rlOpenFlowTcpPort)

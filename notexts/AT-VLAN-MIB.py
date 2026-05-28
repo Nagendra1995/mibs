@@ -1,0 +1,38 @@
+#
+# PySNMP MIB module AT-VLAN-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/allied/AT-VLAN-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:54:38 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+Integer, ObjectIdentifier, OctetString = mibBuilder.importSymbols("ASN1", "Integer", "ObjectIdentifier", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueRangeConstraint, ConstraintsUnion, ValueSizeConstraint, SingleValueConstraint, ConstraintsIntersection = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueRangeConstraint", "ConstraintsUnion", "ValueSizeConstraint", "SingleValueConstraint", "ConstraintsIntersection")
+sysinfo, = mibBuilder.importSymbols("AT-SMI-MIB", "sysinfo")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+Counter32, MibScalar, MibTable, MibTableRow, MibTableColumn, MibIdentifier, IpAddress, Counter64, Integer32, Bits, TimeTicks, ModuleIdentity, Unsigned32, ObjectIdentity, Gauge32, iso, NotificationType = mibBuilder.importSymbols("SNMPv2-SMI", "Counter32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "MibIdentifier", "IpAddress", "Counter64", "Integer32", "Bits", "TimeTicks", "ModuleIdentity", "Unsigned32", "ObjectIdentity", "Gauge32", "iso", "NotificationType")
+TextualConvention, DisplayString, TruthValue = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "DisplayString", "TruthValue")
+atVlanInfo = ModuleIdentity((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16))
+atVlanInfo.setRevisions(('2010-09-07 00:00', '2010-06-15 00:15', '2009-06-30 00:00',))
+if mibBuilder.loadTexts: atVlanInfo.setLastUpdated('201009070000Z')
+if mibBuilder.loadTexts: atVlanInfo.setOrganization('Allied Telesis Labs New Zealand')
+atVlanStatistics = MibIdentifier((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1))
+atVlanStatNumCollections = MibScalar((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 1), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: atVlanStatNumCollections.setStatus('current')
+atVlanStatCollectionTable = MibTable((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2), )
+if mibBuilder.loadTexts: atVlanStatCollectionTable.setStatus('current')
+atVlanStatCollectionEntry = MibTableRow((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2, 1), ).setIndexNames((0, "AT-VLAN-MIB", "atVlanStatCollectionName"))
+if mibBuilder.loadTexts: atVlanStatCollectionEntry.setStatus('current')
+atVlanStatCollectionName = MibTableColumn((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2, 1, 1), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: atVlanStatCollectionName.setStatus('current')
+atVlanStatCollectionVlanId = MibTableColumn((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2, 1, 2), Gauge32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: atVlanStatCollectionVlanId.setStatus('current')
+atVlanStatCollectionPortMap = MibTableColumn((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2, 1, 3), OctetString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: atVlanStatCollectionPortMap.setStatus('current')
+atVlanStatCollectionIngressPkts = MibTableColumn((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2, 1, 4), Counter64()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: atVlanStatCollectionIngressPkts.setStatus('current')
+atVlanStatCollectionIngressOctets = MibTableColumn((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2, 1, 5), Counter64()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: atVlanStatCollectionIngressOctets.setStatus('current')
+atVlanStatCollectionResetStats = MibTableColumn((1, 3, 6, 1, 4, 1, 207, 8, 4, 4, 3, 16, 1, 2, 1, 6), TruthValue()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: atVlanStatCollectionResetStats.setStatus('current')
+mibBuilder.exportSymbols("AT-VLAN-MIB", atVlanStatCollectionTable=atVlanStatCollectionTable, atVlanStatCollectionVlanId=atVlanStatCollectionVlanId, PYSNMP_MODULE_ID=atVlanInfo, atVlanStatistics=atVlanStatistics, atVlanInfo=atVlanInfo, atVlanStatCollectionName=atVlanStatCollectionName, atVlanStatCollectionIngressPkts=atVlanStatCollectionIngressPkts, atVlanStatCollectionEntry=atVlanStatCollectionEntry, atVlanStatCollectionResetStats=atVlanStatCollectionResetStats, atVlanStatCollectionPortMap=atVlanStatCollectionPortMap, atVlanStatCollectionIngressOctets=atVlanStatCollectionIngressOctets, atVlanStatNumCollections=atVlanStatNumCollections)

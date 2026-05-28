@@ -1,0 +1,82 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-SMI": [
+      "ciscoAgentCapability"
+    ],
+    "SNMPv2-CONF": [
+      "AGENT-CAPABILITIES",
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoGsp2Capability": {
+    "name": "ciscoGsp2Capability",
+    "oid": "1.3.6.1.4.1.9.7.307",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2004-08-25 00:00",
+        "description": "Added support for objects to indicate whether device support non-stop operations feature. Added ciscoGsp2CapabilityV12R023000SW1 agent capability statement."
+      },
+      {
+        "revision": "2003-11-24 00:00",
+        "description": "Added ciscoGsp2Mtp3ErrorsGroup. Added ciscoGsp2CapabilityV12R022004SW agent capability statement. This capability contains groups from ciscoGsp2CapabilityV12R0204MB4 agent capability statement as well as ciscoGsp2Mtp3ErrorsGroup."
+      },
+      {
+        "revision": "2003-07-17 00:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "ciscoGsp2CapabilityV12R0204MB4": {
+    "name": "ciscoGsp2CapabilityV12R0204MB4",
+    "oid": "1.3.6.1.4.1.9.7.307.1",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(4)MB10",
+    "status": "current"
+  },
+  "ciscoGsp2CapabilityV12R022004SW": {
+    "name": "ciscoGsp2CapabilityV12R022004SW",
+    "oid": "1.3.6.1.4.1.9.7.307.2",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(20.4)SW",
+    "status": "current"
+  },
+  "ciscoGsp2CapabilityV12R022300SW1": {
+    "name": "ciscoGsp2CapabilityV12R022300SW1",
+    "oid": "1.3.6.1.4.1.9.7.307.3",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(23)SW1",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-ITP-GSP2-CAPABILITY",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:35 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-ITP-GSP2-CAPABILITY"
+  }
+}

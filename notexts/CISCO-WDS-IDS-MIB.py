@@ -1,0 +1,50 @@
+#
+# PySNMP MIB module CISCO-WDS-IDS-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-WDS-IDS-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:26 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+ciscoMgmt, = mibBuilder.importSymbols("CISCO-SMI", "ciscoMgmt")
+SnmpAdminString, = mibBuilder.importSymbols("SNMP-FRAMEWORK-MIB", "SnmpAdminString")
+ObjectGroup, ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ObjectGroup", "ModuleCompliance", "NotificationGroup")
+TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, ModuleIdentity, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "ModuleIdentity", "IpAddress", "MibIdentifier", "Bits")
+DisplayString, TextualConvention, TimeStamp, MacAddress = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TextualConvention", "TimeStamp", "MacAddress")
+ciscoWdsIdsMIB = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 9, 457))
+ciscoWdsIdsMIB.setRevisions(('2004-10-17 00:00',))
+if mibBuilder.loadTexts: ciscoWdsIdsMIB.setLastUpdated('200410170000Z')
+if mibBuilder.loadTexts: ciscoWdsIdsMIB.setOrganization('Cisco Systems Inc.')
+ciscoWdsIdsMIBObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 457, 1))
+ciscoWdsIdsMacSpoofing = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1))
+ciscoWdsIdsMaxMacAddresses = MibScalar((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 1), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 2147483647))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: ciscoWdsIdsMaxMacAddresses.setStatus('current')
+ciscoWdsIdsMaxEntriesPerMac = MibScalar((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 2), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 2147483647))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: ciscoWdsIdsMaxEntriesPerMac.setStatus('current')
+ciscoWdsIdsMacSpoofTable = MibTable((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 3), )
+if mibBuilder.loadTexts: ciscoWdsIdsMacSpoofTable.setStatus('current')
+ciscoWdsIdsMacSpoofEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 3, 1), ).setIndexNames((0, "CISCO-WDS-IDS-MIB", "ciscoWdsIdsMacSpoofStaMacAddress"), (0, "CISCO-WDS-IDS-MIB", "ciscoWdsIdsMacSpoofIndex"))
+if mibBuilder.loadTexts: ciscoWdsIdsMacSpoofEntry.setStatus('current')
+ciscoWdsIdsMacSpoofStaMacAddress = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 3, 1, 1), MacAddress())
+if mibBuilder.loadTexts: ciscoWdsIdsMacSpoofStaMacAddress.setStatus('current')
+ciscoWdsIdsMacSpoofIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 3, 1, 2), Unsigned32())
+if mibBuilder.loadTexts: ciscoWdsIdsMacSpoofIndex.setStatus('current')
+ciscoWdsIdsMacSpoofClient = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 3, 1, 3), MacAddress()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ciscoWdsIdsMacSpoofClient.setStatus('current')
+ciscoWdsIdsMacSpoofUserId = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 3, 1, 4), SnmpAdminString().subtype(subtypeSpec=ValueSizeConstraint(1, 253))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ciscoWdsIdsMacSpoofUserId.setStatus('current')
+ciscoWdsIdsMacSpoofDetectTime = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 457, 1, 1, 3, 1, 5), TimeStamp()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: ciscoWdsIdsMacSpoofDetectTime.setStatus('current')
+ciscoWdsIdsMIBConform = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 457, 2))
+ciscoWdsIdsMIBCompliances = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 457, 2, 1))
+ciscoWdsIdsMIBGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 457, 2, 2))
+ciscoWdsIdsMIBCompliance = ModuleCompliance((1, 3, 6, 1, 4, 1, 9, 9, 457, 2, 1, 1)).setObjects(("CISCO-WDS-IDS-MIB", "ciscoWdsIdsMacSpoofingGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoWdsIdsMIBCompliance = ciscoWdsIdsMIBCompliance.setStatus('current')
+ciscoWdsIdsMacSpoofingGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 9, 9, 457, 2, 2, 1)).setObjects(("CISCO-WDS-IDS-MIB", "ciscoWdsIdsMaxMacAddresses"), ("CISCO-WDS-IDS-MIB", "ciscoWdsIdsMaxEntriesPerMac"), ("CISCO-WDS-IDS-MIB", "ciscoWdsIdsMacSpoofClient"), ("CISCO-WDS-IDS-MIB", "ciscoWdsIdsMacSpoofUserId"), ("CISCO-WDS-IDS-MIB", "ciscoWdsIdsMacSpoofDetectTime"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoWdsIdsMacSpoofingGroup = ciscoWdsIdsMacSpoofingGroup.setStatus('current')
+mibBuilder.exportSymbols("CISCO-WDS-IDS-MIB", ciscoWdsIdsMacSpoofing=ciscoWdsIdsMacSpoofing, ciscoWdsIdsMaxEntriesPerMac=ciscoWdsIdsMaxEntriesPerMac, PYSNMP_MODULE_ID=ciscoWdsIdsMIB, ciscoWdsIdsMIB=ciscoWdsIdsMIB, ciscoWdsIdsMacSpoofingGroup=ciscoWdsIdsMacSpoofingGroup, ciscoWdsIdsMIBCompliances=ciscoWdsIdsMIBCompliances, ciscoWdsIdsMIBGroups=ciscoWdsIdsMIBGroups, ciscoWdsIdsMaxMacAddresses=ciscoWdsIdsMaxMacAddresses, ciscoWdsIdsMacSpoofUserId=ciscoWdsIdsMacSpoofUserId, ciscoWdsIdsMacSpoofDetectTime=ciscoWdsIdsMacSpoofDetectTime, ciscoWdsIdsMacSpoofStaMacAddress=ciscoWdsIdsMacSpoofStaMacAddress, ciscoWdsIdsMIBCompliance=ciscoWdsIdsMIBCompliance, ciscoWdsIdsMIBConform=ciscoWdsIdsMIBConform, ciscoWdsIdsMIBObjects=ciscoWdsIdsMIBObjects, ciscoWdsIdsMacSpoofIndex=ciscoWdsIdsMacSpoofIndex, ciscoWdsIdsMacSpoofTable=ciscoWdsIdsMacSpoofTable, ciscoWdsIdsMacSpoofEntry=ciscoWdsIdsMacSpoofEntry, ciscoWdsIdsMacSpoofClient=ciscoWdsIdsMacSpoofClient)

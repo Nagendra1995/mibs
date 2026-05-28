@@ -1,0 +1,249 @@
+{
+  "imports": {
+    "class": "imports",
+    "EQLVOLUME-MIB": [
+      "eqliscsiVolumeReplSiteIndex",
+      "SiteIndex"
+    ],
+    "EQUALLOGIC-SMI": [
+      "equalLogic"
+    ],
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "Counter64",
+      "MibIdentifier",
+      "Counter32",
+      "Gauge32",
+      "Bits",
+      "NOTIFICATION-TYPE",
+      "MODULE-IDENTITY",
+      "OBJECT-IDENTITY",
+      "enterprises",
+      "iso",
+      "Integer32",
+      "Unsigned32",
+      "TimeTicks",
+      "OBJECT-TYPE",
+      "IpAddress"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString",
+      "RowStatus"
+    ]
+  },
+  "eqlReplPartnerModule": {
+    "name": "eqlReplPartnerModule",
+    "oid": "1.3.6.1.4.1.12740.26",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2013-03-28 00:00",
+        "description": "Initial revision"
+      }
+    ]
+  },
+  "eqlReplPartnerObjects": {
+    "name": "eqlReplPartnerObjects",
+    "oid": "1.3.6.1.4.1.12740.26.1",
+    "class": "objectidentity"
+  },
+  "eqlReplPartnerTestTable": {
+    "name": "eqlReplPartnerTestTable",
+    "oid": "1.3.6.1.4.1.12740.26.1.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "eqlReplPartnerTestEntry": {
+    "name": "eqlReplPartnerTestEntry",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "indices": [
+      {
+        "module": "EQLVOLUME-MIB",
+        "object": "eqliscsiVolumeReplSiteIndex",
+        "implied": 0
+      }
+    ],
+    "status": "current"
+  },
+  "EqlReplPartnerTestStatus": {
+    "name": "EqlReplPartnerTestStatus",
+    "class": "type",
+    "type": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "unknown": 0,
+          "valid": 1,
+          "invalid": 2,
+          "remote-partner-not-configured": 3
+        }
+      }
+    }
+  },
+  "eqlReplPartnerTestRowStatus": {
+    "name": "eqlReplPartnerTestRowStatus",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "RowStatus",
+      "class": "type"
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "eqlReplPartnerTestIPAddrStatus": {
+    "name": "eqlReplPartnerTestIPAddrStatus",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.2",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "EqlReplPartnerTestStatus",
+      "class": "type"
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "eqlReplPartnerTestAuthStatus": {
+    "name": "eqlReplPartnerTestAuthStatus",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.3",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "EqlReplPartnerTestStatus",
+      "class": "type"
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "eqlReplPartnerTestAction": {
+    "name": "eqlReplPartnerTestAction",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.4",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "none": 0,
+          "start": 1
+        }
+      }
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "eqlReplPartnerTestState": {
+    "name": "eqlReplPartnerTestState",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.5",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "unknown": 0,
+          "in-progress": 1,
+          "complete": 2,
+          "error": 3,
+          "restarted": 4
+        }
+      }
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "eqlReplPartnerTestMajorVersion": {
+    "name": "eqlReplPartnerTestMajorVersion",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.6",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "eqlReplPartnerTestMinorVersion": {
+    "name": "eqlReplPartnerTestMinorVersion",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.7",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "eqlReplPartnerTestMaintVersion": {
+    "name": "eqlReplPartnerTestMaintVersion",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.8",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "eqlReplPartnerTestDelegatedSpace": {
+    "name": "eqlReplPartnerTestDelegatedSpace",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.9",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Counter64",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "eqlReplPartnerTestDelegatedSpaceUsed": {
+    "name": "eqlReplPartnerTestDelegatedSpaceUsed",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.10",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Counter64",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "eqlReplPartnerTestTimestamp": {
+    "name": "eqlReplPartnerTestTimestamp",
+    "oid": "1.3.6.1.4.1.12740.26.1.1.1.11",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Counter32",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/equallogic/EQLREPLPARTNER-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:57:11 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "EQLREPLPARTNER-MIB"
+  }
+}

@@ -1,0 +1,37 @@
+#
+# PySNMP MIB module SA-MTA-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/SA-MTA-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:28 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+ifIndex, = mibBuilder.importSymbols("IF-MIB", "ifIndex")
+SnmpAdminString, = mibBuilder.importSymbols("SNMP-FRAMEWORK-MIB", "SnmpAdminString")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+enterprises, TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, ModuleIdentity, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "enterprises", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "ModuleIdentity", "IpAddress", "MibIdentifier", "Bits")
+DisplayString, TruthValue, DateAndTime, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TruthValue", "DateAndTime", "TextualConvention")
+sa = MibIdentifier((1, 3, 6, 1, 4, 1, 1429))
+saVoip = MibIdentifier((1, 3, 6, 1, 4, 1, 1429, 78))
+saMta = ModuleIdentity((1, 3, 6, 1, 4, 1, 1429, 78, 3))
+saMta.setRevisions(('2016-11-10 00:00',))
+if mibBuilder.loadTexts: saMta.setLastUpdated('201611100000Z')
+if mibBuilder.loadTexts: saMta.setOrganization('Cisco Inc.')
+saMtaDevice = MibIdentifier((1, 3, 6, 1, 4, 1, 1429, 78, 3, 1))
+saMtaDevOffHookWarnTOBusy = MibScalar((1, 3, 6, 1, 4, 1, 1429, 78, 3, 1, 61), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(0, 1))).clone(namedValues=NamedValues(("disabled", 0), ("enabled", 1)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: saMtaDevOffHookWarnTOBusy.setStatus('current')
+saMtaEndPointTable = MibTable((1, 3, 6, 1, 4, 1, 1429, 78, 3, 2), )
+if mibBuilder.loadTexts: saMtaEndPointTable.setStatus('current')
+saMtaEndPointEntry = MibTableRow((1, 3, 6, 1, 4, 1, 1429, 78, 3, 2, 1), ).setIndexNames((0, "IF-MIB", "ifIndex"))
+if mibBuilder.loadTexts: saMtaEndPointEntry.setStatus('current')
+saMtaEndPntHookFlashMinTime = MibTableColumn((1, 3, 6, 1, 4, 1, 1429, 78, 3, 2, 1, 1), Integer32().subtype(subtypeSpec=ValueRangeConstraint(40, 2000))).setUnits('milliseconds').setMaxAccess("readwrite")
+if mibBuilder.loadTexts: saMtaEndPntHookFlashMinTime.setStatus('current')
+saMtaEndPntHookFlashMaxTime = MibTableColumn((1, 3, 6, 1, 4, 1, 1429, 78, 3, 2, 1, 2), Integer32().subtype(subtypeSpec=ValueRangeConstraint(100, 2000))).setUnits('milliseconds').setMaxAccess("readwrite")
+if mibBuilder.loadTexts: saMtaEndPntHookFlashMaxTime.setStatus('current')
+saMtaEndPntStatePhysical = MibTableColumn((1, 3, 6, 1, 4, 1, 1429, 78, 3, 2, 1, 6), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2))).clone(namedValues=NamedValues(("onHook", 1), ("offHook", 2)))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: saMtaEndPntStatePhysical.setStatus('current')
+saMtaEndPntStateLogical = MibTableColumn((1, 3, 6, 1, 4, 1, 1429, 78, 3, 2, 1, 7), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2, 3, 4))).clone(namedValues=NamedValues(("connectedIdle", 1), ("disconnected", 2), ("inCallVoice", 3), ("inCallData", 4)))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: saMtaEndPntStateLogical.setStatus('current')
+mibBuilder.exportSymbols("SA-MTA-MIB", PYSNMP_MODULE_ID=saMta, saMtaEndPntHookFlashMaxTime=saMtaEndPntHookFlashMaxTime, saMta=saMta, saMtaEndPointTable=saMtaEndPointTable, saMtaEndPntStatePhysical=saMtaEndPntStatePhysical, sa=sa, saMtaDevice=saMtaDevice, saMtaEndPointEntry=saMtaEndPointEntry, saMtaDevOffHookWarnTOBusy=saMtaDevOffHookWarnTOBusy, saMtaEndPntStateLogical=saMtaEndPntStateLogical, saMtaEndPntHookFlashMinTime=saMtaEndPntHookFlashMinTime, saVoip=saVoip)

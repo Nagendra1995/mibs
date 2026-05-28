@@ -1,0 +1,190 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-ENVMON-MIB": [
+      "ciscoEnvMonVoltageStatusDescr",
+      "ciscoEnvMonTemperatureState",
+      "ciscoEnvMonVoltageState",
+      "ciscoEnvMonTemperatureStatusDescr",
+      "ciscoEnvMonSupplyStatusEntry"
+    ],
+    "CISCO-SMI": [
+      "ciscoMgmt"
+    ],
+    "SNMPv2-CONF": [
+      "OBJECT-GROUP",
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "OBJECT-TYPE",
+      "Gauge32",
+      "NOTIFICATION-TYPE",
+      "Integer32",
+      "Counter32",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoAccessEnvMonMIB": {
+    "name": "ciscoAccessEnvMonMIB",
+    "oid": "1.3.6.1.4.1.9.9.61",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "1998-08-05 00:00",
+        "description": "Rename the enumerated values for caemSupplyFailedComponent and add fan, overvoltage failure events to it. Add caemVoltageNotification. "
+      }
+    ]
+  },
+  "caemObjects": {
+    "name": "caemObjects",
+    "oid": "1.3.6.1.4.1.9.9.61.1",
+    "class": "objectidentity"
+  },
+  "caemSupplyStatusTable": {
+    "name": "caemSupplyStatusTable",
+    "oid": "1.3.6.1.4.1.9.9.61.1.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "caemSupplyStatusEntry": {
+    "name": "caemSupplyStatusEntry",
+    "oid": "1.3.6.1.4.1.9.9.61.1.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "augmention": {
+      "name": "caemSupplyStatusEntry",
+      "module": "CISCO-ACCESS-ENVMON-MIB",
+      "object": "ciscoEnvMonSupplyStatusEntry"
+    },
+    "status": "current"
+  },
+  "caemSupplyFailedComponent": {
+    "name": "caemSupplyFailedComponent",
+    "oid": "1.3.6.1.4.1.9.9.61.1.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "none": 1,
+          "inputVoltage": 2,
+          "dcOutputVoltage": 3,
+          "thermal": 4,
+          "multiple": 5,
+          "fan": 6,
+          "overvoltage": 7
+        }
+      }
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "caemMIBNotificationPrefix": {
+    "name": "caemMIBNotificationPrefix",
+    "oid": "1.3.6.1.4.1.9.9.61.2",
+    "class": "objectidentity"
+  },
+  "caemMIBNotifications": {
+    "name": "caemMIBNotifications",
+    "oid": "1.3.6.1.4.1.9.9.61.2.0",
+    "class": "objectidentity"
+  },
+  "caemTemperatureNotification": {
+    "name": "caemTemperatureNotification",
+    "oid": "1.3.6.1.4.1.9.9.61.2.0.1",
+    "class": "notificationtype",
+    "objects": [
+      {
+        "module": "CISCO-ENVMON-MIB",
+        "object": "ciscoEnvMonTemperatureStatusDescr"
+      },
+      {
+        "module": "CISCO-ENVMON-MIB",
+        "object": "ciscoEnvMonTemperatureState"
+      }
+    ],
+    "status": "current"
+  },
+  "caemVoltageNotification": {
+    "name": "caemVoltageNotification",
+    "oid": "1.3.6.1.4.1.9.9.61.2.0.2",
+    "class": "notificationtype",
+    "objects": [
+      {
+        "module": "CISCO-ENVMON-MIB",
+        "object": "ciscoEnvMonVoltageStatusDescr"
+      },
+      {
+        "module": "CISCO-ENVMON-MIB",
+        "object": "ciscoEnvMonVoltageState"
+      }
+    ],
+    "status": "current"
+  },
+  "caemConformance": {
+    "name": "caemConformance",
+    "oid": "1.3.6.1.4.1.9.9.61.3",
+    "class": "objectidentity"
+  },
+  "caemCompliances": {
+    "name": "caemCompliances",
+    "oid": "1.3.6.1.4.1.9.9.61.3.1",
+    "class": "objectidentity"
+  },
+  "caemGroups": {
+    "name": "caemGroups",
+    "oid": "1.3.6.1.4.1.9.9.61.3.2",
+    "class": "objectidentity"
+  },
+  "caemCompliance": {
+    "name": "caemCompliance",
+    "oid": "1.3.6.1.4.1.9.9.61.3.1.1",
+    "class": "modulecompliance",
+    "modulecompliance": [
+      {
+        "object": "caemGroup",
+        "module": "CISCO-ACCESS-ENVMON-MIB"
+      }
+    ],
+    "status": "current"
+  },
+  "caemGroup": {
+    "name": "caemGroup",
+    "oid": "1.3.6.1.4.1.9.9.61.3.2.1",
+    "class": "objectgroup",
+    "objects": [
+      {
+        "module": "CISCO-ACCESS-ENVMON-MIB",
+        "object": "caemSupplyFailedComponent"
+      }
+    ],
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-ACCESS-ENVMON-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:40 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-ACCESS-ENVMON-MIB"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-SMI": [
+      "ciscoAgentCapability"
+    ],
+    "SNMPv2-CONF": [
+      "AGENT-CAPABILITIES",
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoCasIfCapability": {
+    "name": "ciscoCasIfCapability",
+    "oid": "1.3.6.1.4.1.9.7.122",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2009-12-04 00:00",
+        "description": "Added capability statement ciscoCasIfCapabilityV12R04TPC3xxx."
+      },
+      {
+        "revision": "2004-08-10 00:00",
+        "description": "Added ciscoCasIfCapabilityV5R015 for MGX8850 release 5.0.15."
+      },
+      {
+        "revision": "2003-12-03 00:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "ciscoCasIfCapabilityV5R000": {
+    "name": "ciscoCasIfCapabilityV5R000",
+    "oid": "1.3.6.1.4.1.9.7.122.1",
+    "class": "agentcapabilities",
+    "productrelease": "MGX8850 Release 5.0",
+    "status": "current"
+  },
+  "ciscoCasIfCapabilityV5R015": {
+    "name": "ciscoCasIfCapabilityV5R015",
+    "oid": "1.3.6.1.4.1.9.7.122.2",
+    "class": "agentcapabilities",
+    "productrelease": "MGX8850 Release 5.0.15",
+    "status": "current"
+  },
+  "ciscoCasIfCapabilityV12R04TPC3xxx": {
+    "name": "ciscoCasIfCapabilityV12R04TPC3xxx",
+    "oid": "1.3.6.1.4.1.9.7.122.3",
+    "class": "agentcapabilities",
+    "productrelease": "CISCO IOS 12.4T for Integrate Service\n                     Router (ISR) c2xxx and c3xxx platforms.",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-CAS-IF-CAPABILITY",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:35 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-CAS-IF-CAPABILITY"
+  }
+}

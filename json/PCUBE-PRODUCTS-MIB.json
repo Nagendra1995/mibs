@@ -1,0 +1,68 @@
+{
+  "imports": {
+    "class": "imports",
+    "PCUBE-SMI": [
+      "pcubeProducts",
+      "pcubeModules"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "pcubeProductsMIB": {
+    "name": "pcubeProductsMIB",
+    "oid": "1.3.6.1.4.1.5655.2.2",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2002-01-14 20:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "sce100": {
+    "name": "sce100",
+    "oid": "1.3.6.1.4.1.5655.1.1",
+    "class": "objectidentity"
+  },
+  "sce1000": {
+    "name": "sce1000",
+    "oid": "1.3.6.1.4.1.5655.1.2",
+    "class": "objectidentity"
+  },
+  "sce2000": {
+    "name": "sce2000",
+    "oid": "1.3.6.1.4.1.5655.1.3",
+    "class": "objectidentity"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/PCUBE-PRODUCTS-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:38 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "PCUBE-PRODUCTS-MIB"
+  }
+}

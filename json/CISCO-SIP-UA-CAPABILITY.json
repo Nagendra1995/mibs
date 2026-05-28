@@ -1,0 +1,111 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-SMI": [
+      "ciscoAgentCapability"
+    ],
+    "SNMPv2-CONF": [
+      "AGENT-CAPABILITIES",
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoSipUaCapability": {
+    "name": "ciscoSipUaCapability",
+    "oid": "1.3.6.1.4.1.9.7.172",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2005-06-22 00:00",
+        "description": "Adding AGENT-CAPABILITIES clause for IOS 12.4(2)T."
+      },
+      {
+        "revision": "2003-07-30 00:00",
+        "description": "Adding AGENT-CAPABILITIES clauses for IOS 12.3(2)."
+      },
+      {
+        "revision": "2003-03-21 00:00",
+        "description": "Adding AGENT-CAPABILITIES clauses for IOS 12.2(8), 12.2(11) & 12.2(15)."
+      },
+      {
+        "revision": "2001-09-26 00:00",
+        "description": "Adding AGENT-CAPABILITIES clause for IOS 12.2(2)."
+      },
+      {
+        "revision": "2001-06-11 00:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "ciscoSipUaCapabilityV12R0202": {
+    "name": "ciscoSipUaCapabilityV12R0202",
+    "oid": "1.3.6.1.4.1.9.7.172.1",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(2).",
+    "status": "current"
+  },
+  "ciscoSipUaCapabilityV12R0208": {
+    "name": "ciscoSipUaCapabilityV12R0208",
+    "oid": "1.3.6.1.4.1.9.7.172.2",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(8).",
+    "status": "current"
+  },
+  "ciscoSipUaCapabilityV12R0211": {
+    "name": "ciscoSipUaCapabilityV12R0211",
+    "oid": "1.3.6.1.4.1.9.7.172.3",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(11).",
+    "status": "current"
+  },
+  "ciscoSipUaCapabilityV12R0215": {
+    "name": "ciscoSipUaCapabilityV12R0215",
+    "oid": "1.3.6.1.4.1.9.7.172.4",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(15).",
+    "status": "current"
+  },
+  "ciscoSipUaCapabilityV12R0302": {
+    "name": "ciscoSipUaCapabilityV12R0302",
+    "oid": "1.3.6.1.4.1.9.7.172.5",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.3(2).",
+    "status": "current"
+  },
+  "ciscoSipUaCapabilityV12R0402T": {
+    "name": "ciscoSipUaCapabilityV12R0402T",
+    "oid": "1.3.6.1.4.1.9.7.172.6",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.4(2)T.",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-SIP-UA-CAPABILITY",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:39 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-SIP-UA-CAPABILITY"
+  }
+}

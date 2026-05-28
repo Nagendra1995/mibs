@@ -1,0 +1,63 @@
+#
+# PySNMP MIB module AVIAT-SWMANAGEMENT-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/aviat-wtm/AVIAT-SWMANAGEMENT-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:55:08 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+ObjectIdentifier, Integer, OctetString = mibBuilder.importSymbols("ASN1", "ObjectIdentifier", "Integer", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+SingleValueConstraint, ValueSizeConstraint, ConstraintsUnion, ValueRangeConstraint, ConstraintsIntersection = mibBuilder.importSymbols("ASN1-REFINEMENT", "SingleValueConstraint", "ValueSizeConstraint", "ConstraintsUnion", "ValueRangeConstraint", "ConstraintsIntersection")
+ObjectGroup, NotificationGroup, ModuleCompliance = mibBuilder.importSymbols("SNMPv2-CONF", "ObjectGroup", "NotificationGroup", "ModuleCompliance")
+IpAddress, MibScalar, MibTable, MibTableRow, MibTableColumn, Integer32, Counter32, Counter64, Unsigned32, MibIdentifier, ModuleIdentity, iso, ObjectIdentity, NotificationType, Bits, TimeTicks, Gauge32 = mibBuilder.importSymbols("SNMPv2-SMI", "IpAddress", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "Integer32", "Counter32", "Counter64", "Unsigned32", "MibIdentifier", "ModuleIdentity", "iso", "ObjectIdentity", "NotificationType", "Bits", "TimeTicks", "Gauge32")
+TextualConvention, DateAndTime, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "DateAndTime", "DisplayString")
+aviatModules, = mibBuilder.importSymbols("STXN-GLOBALREGISTER-MIB", "aviatModules")
+aviatSwManagementModule = ModuleIdentity((1, 3, 6, 1, 4, 1, 2509, 9, 11))
+aviatSwManagementModule.setRevisions(('2014-01-21 01:57',))
+if mibBuilder.loadTexts: aviatSwManagementModule.setLastUpdated('201401210157Z')
+if mibBuilder.loadTexts: aviatSwManagementModule.setOrganization('Aviat Networks')
+aviatSwManagementConf = MibIdentifier((1, 3, 6, 1, 4, 1, 2509, 9, 11, 1))
+aviatSwManagementGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 2509, 9, 11, 1, 1))
+aviatSwManagementCompliance = MibIdentifier((1, 3, 6, 1, 4, 1, 2509, 9, 11, 1, 2))
+aviatSwManagementMIBObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2))
+aviatSwResetObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 1))
+aviatSwLoadObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2))
+aviatSwDetailsObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 3))
+aviatSmSoftReset = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 1, 1), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(0, 1, 2))).clone(namedValues=NamedValues(("resetNone", 0), ("resetSoft", 1), ("resetHard", 2)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmSoftReset.setStatus('current')
+aviatSmLoadControl = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 1), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(0, 1, 2, 3, 4, 5))).clone(namedValues=NamedValues(("abort", 0), ("load", 1), ("activate", 2), ("loadAndActivate", 3), ("rollback", 4), ("forceLoad", 5)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmLoadControl.setStatus('current')
+aviatSmLoadStatus = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 2), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))).clone(namedValues=NamedValues(("abort", 0), ("load", 1), ("commit", 2), ("activate", 3), ("rollback", 4), ("idle", 5), ("loadOk", 6), ("activateOk", 7), ("rollbackOk", 8), ("compatibilityError", 9), ("loadError", 10), ("activateError", 11), ("rollbackError", 12), ("waitingToActivate", 13), ("sameVersion", 14)))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: aviatSmLoadStatus.setStatus('current')
+aviatSmLoadRollbackDuration = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 3), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 2147483647))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmLoadRollbackDuration.setStatus('current')
+aviatSmLoadRollbackTimer = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 4), Integer32().subtype(subtypeSpec=ValueRangeConstraint(-1, 2147483647))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmLoadRollbackTimer.setStatus('current')
+aviatSmLoadActivateWaitDuration = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 5), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 2147483647))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmLoadActivateWaitDuration.setStatus('current')
+aviatSmLoadActivateWaitTimer = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 6), Integer32().subtype(subtypeSpec=ValueRangeConstraint(-1, 2147483647))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmLoadActivateWaitTimer.setStatus('current')
+aviatSmLoadActivateTime = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 7), DateAndTime()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmLoadActivateTime.setStatus('current')
+aviatSmLoadUri = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 8), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 1024))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: aviatSmLoadUri.setStatus('current')
+aviatSmLoadProgress = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 2, 9), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 100))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: aviatSmLoadProgress.setStatus('current')
+aviatSmDetailsVersion = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 3, 1), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 32))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: aviatSmDetailsVersion.setStatus('current')
+aviatSmDetailsInactiveVersion = MibScalar((1, 3, 6, 1, 4, 1, 2509, 9, 11, 2, 3, 2), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 32))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: aviatSmDetailsInactiveVersion.setStatus('current')
+aviatSwResetGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 2509, 9, 11, 1, 1, 1)).setObjects(("AVIAT-SWMANAGEMENT-MIB", "aviatSmSoftReset"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    aviatSwResetGroup = aviatSwResetGroup.setStatus('current')
+aviatSwLoadGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 2509, 9, 11, 1, 1, 2)).setObjects(("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadControl"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadStatus"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadRollbackDuration"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadRollbackTimer"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadActivateWaitDuration"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadActivateWaitTimer"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadActivateTime"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadUri"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmLoadProgress"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    aviatSwLoadGroup = aviatSwLoadGroup.setStatus('current')
+aviatSwDetailsGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 2509, 9, 11, 1, 1, 3)).setObjects(("AVIAT-SWMANAGEMENT-MIB", "aviatSmDetailsVersion"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSmDetailsInactiveVersion"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    aviatSwDetailsGroup = aviatSwDetailsGroup.setStatus('current')
+aviatSwManagementComplV1 = ModuleCompliance((1, 3, 6, 1, 4, 1, 2509, 9, 11, 1, 2, 1)).setObjects(("AVIAT-SWMANAGEMENT-MIB", "aviatSwResetGroup"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSwLoadGroup"), ("AVIAT-SWMANAGEMENT-MIB", "aviatSwDetailsGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    aviatSwManagementComplV1 = aviatSwManagementComplV1.setStatus('current')
+mibBuilder.exportSymbols("AVIAT-SWMANAGEMENT-MIB", aviatSmDetailsVersion=aviatSmDetailsVersion, aviatSmDetailsInactiveVersion=aviatSmDetailsInactiveVersion, aviatSwResetObjects=aviatSwResetObjects, aviatSwManagementComplV1=aviatSwManagementComplV1, aviatSwManagementGroups=aviatSwManagementGroups, aviatSmLoadProgress=aviatSmLoadProgress, aviatSmSoftReset=aviatSmSoftReset, aviatSmLoadActivateWaitTimer=aviatSmLoadActivateWaitTimer, aviatSmLoadControl=aviatSmLoadControl, aviatSwManagementConf=aviatSwManagementConf, aviatSmLoadStatus=aviatSmLoadStatus, PYSNMP_MODULE_ID=aviatSwManagementModule, aviatSmLoadActivateTime=aviatSmLoadActivateTime, aviatSmLoadRollbackTimer=aviatSmLoadRollbackTimer, aviatSwManagementCompliance=aviatSwManagementCompliance, aviatSwDetailsObjects=aviatSwDetailsObjects, aviatSwManagementModule=aviatSwManagementModule, aviatSmLoadUri=aviatSmLoadUri, aviatSwLoadObjects=aviatSwLoadObjects, aviatSmLoadActivateWaitDuration=aviatSmLoadActivateWaitDuration, aviatSwDetailsGroup=aviatSwDetailsGroup, aviatSwResetGroup=aviatSwResetGroup, aviatSwManagementMIBObjects=aviatSwManagementMIBObjects, aviatSwLoadGroup=aviatSwLoadGroup, aviatSmLoadRollbackDuration=aviatSmLoadRollbackDuration)

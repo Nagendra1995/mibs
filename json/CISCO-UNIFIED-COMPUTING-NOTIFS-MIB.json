@@ -1,0 +1,182 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-SMI": [
+      "ciscoMgmt"
+    ],
+    "CISCO-UNIFIED-COMPUTING-FAULT-MIB": [
+      "cucsFaultAffectedObjectId",
+      "cucsFaultType",
+      "cucsFaultOccur",
+      "cucsFaultDescription",
+      "cucsFaultProbableCause",
+      "cucsFaultSeverity",
+      "cucsFaultId",
+      "cucsFaultCreationTime",
+      "cucsFaultIndex",
+      "cucsFaultAffectedObjectDn",
+      "cucsFaultLastModificationTime",
+      "cucsFaultCode"
+    ],
+    "CISCO-UNIFIED-COMPUTING-MIB": [
+      "ciscoUnifiedComputingMIBObjects",
+      "ciscoUnifiedComputingMIB"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "NOTIFICATION-TYPE",
+      "Integer32",
+      "Counter32",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoUnifiedComputingMIBNotifs": {
+    "name": "ciscoUnifiedComputingMIBNotifs",
+    "oid": "1.3.6.1.4.1.9.9.719.0",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2010-01-29 00:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "cucsFaultActiveNotif": {
+    "name": "cucsFaultActiveNotif",
+    "oid": "1.3.6.1.4.1.9.9.719.0.1",
+    "class": "notificationtype",
+    "objects": [
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultIndex"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultDescription"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultAffectedObjectId"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultAffectedObjectDn"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultCreationTime"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultLastModificationTime"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultCode"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultType"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultProbableCause"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultSeverity"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultOccur"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultId"
+      }
+    ],
+    "status": "current"
+  },
+  "cucsFaultClearNotif": {
+    "name": "cucsFaultClearNotif",
+    "oid": "1.3.6.1.4.1.9.9.719.0.2",
+    "class": "notificationtype",
+    "objects": [
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultIndex"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultDescription"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultAffectedObjectId"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultAffectedObjectDn"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultCreationTime"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultLastModificationTime"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultCode"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultType"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultProbableCause"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultSeverity"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultOccur"
+      },
+      {
+        "module": "CISCO-UNIFIED-COMPUTING-FAULT-MIB",
+        "object": "cucsFaultId"
+      }
+    ],
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-UNIFIED-COMPUTING-NOTIFS-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:40 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-UNIFIED-COMPUTING-NOTIFS-MIB"
+  }
+}

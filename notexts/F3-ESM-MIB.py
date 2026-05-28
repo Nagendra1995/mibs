@@ -1,0 +1,57 @@
+#
+# PySNMP MIB module F3-ESM-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/adva/F3-ESM-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:54:27 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+fsp150cm, = mibBuilder.importSymbols("ADVA-MIB", "fsp150cm")
+ObjectIdentifier, OctetString, Integer = mibBuilder.importSymbols("ASN1", "ObjectIdentifier", "OctetString", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, ConstraintsIntersection, ValueSizeConstraint, SingleValueConstraint, ValueRangeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "ConstraintsIntersection", "ValueSizeConstraint", "SingleValueConstraint", "ValueRangeConstraint")
+ModuleCompliance, NotificationGroup, ObjectGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup", "ObjectGroup")
+Counter64, Unsigned32, ModuleIdentity, Counter32, ObjectIdentity, iso, IpAddress, MibScalar, MibTable, MibTableRow, MibTableColumn, Bits, MibIdentifier, Integer32, Gauge32, TimeTicks, NotificationType = mibBuilder.importSymbols("SNMPv2-SMI", "Counter64", "Unsigned32", "ModuleIdentity", "Counter32", "ObjectIdentity", "iso", "IpAddress", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "Bits", "MibIdentifier", "Integer32", "Gauge32", "TimeTicks", "NotificationType")
+TextualConvention, RowStatus, VariablePointer, StorageType, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "RowStatus", "VariablePointer", "StorageType", "DisplayString")
+f3ESMMIB = ModuleIdentity((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23))
+f3ESMMIB.setRevisions(('2012-10-03 00:00',))
+if mibBuilder.loadTexts: f3ESMMIB.setLastUpdated('201209300000Z')
+if mibBuilder.loadTexts: f3ESMMIB.setOrganization('ADVA Optical Networking')
+f3EsmConfigObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1))
+f3EsmConformance = MibIdentifier((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 2))
+esmConfigTable = MibTable((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 1), )
+if mibBuilder.loadTexts: esmConfigTable.setStatus('current')
+esmConfigEntry = MibTableRow((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 1, 1), ).setIndexNames((0, "F3-ESM-MIB", "esmConfigIndex"))
+if mibBuilder.loadTexts: esmConfigEntry.setStatus('current')
+esmConfigIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 1, 1, 1), Unsigned32())
+if mibBuilder.loadTexts: esmConfigIndex.setStatus('current')
+esmConfigAssociatedEntity = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 1, 1, 2), VariablePointer()).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: esmConfigAssociatedEntity.setStatus('current')
+esmConfigStorageType = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 1, 1, 3), StorageType()).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: esmConfigStorageType.setStatus('current')
+esmConfigRowStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 1, 1, 4), RowStatus()).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: esmConfigRowStatus.setStatus('current')
+esmNameValuePairTable = MibTable((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 2), )
+if mibBuilder.loadTexts: esmNameValuePairTable.setStatus('current')
+esmNameValuePairEntry = MibTableRow((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 2, 1), ).setIndexNames((0, "F3-ESM-MIB", "esmConfigIndex"), (0, "F3-ESM-MIB", "esmNameValuePairName"))
+if mibBuilder.loadTexts: esmNameValuePairEntry.setStatus('current')
+esmNameValuePairName = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 2, 1, 1), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(1, 16)))
+if mibBuilder.loadTexts: esmNameValuePairName.setStatus('current')
+esmNameValuePairValue = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 2, 1, 2), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(1, 256))).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: esmNameValuePairValue.setStatus('current')
+esmNameValuePairStorageType = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 2, 1, 3), StorageType().clone('nonVolatile')).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: esmNameValuePairStorageType.setStatus('current')
+esmNameValuePairRowStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 1, 2, 1, 4), RowStatus()).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: esmNameValuePairRowStatus.setStatus('current')
+f3EsmCompliances = MibIdentifier((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 2, 1))
+f3EsmGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 2, 2))
+f3EsmCompliance = ModuleCompliance((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 2, 1, 1)).setObjects(("F3-ESM-MIB", "esmConfigGroup"), ("F3-ESM-MIB", "esmNameValuePairGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    f3EsmCompliance = f3EsmCompliance.setStatus('current')
+esmConfigGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 2, 2, 1)).setObjects(("F3-ESM-MIB", "esmConfigAssociatedEntity"), ("F3-ESM-MIB", "esmConfigStorageType"), ("F3-ESM-MIB", "esmConfigRowStatus"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    esmConfigGroup = esmConfigGroup.setStatus('current')
+esmNameValuePairGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 2544, 1, 12, 23, 2, 2, 2)).setObjects(("F3-ESM-MIB", "esmNameValuePairValue"), ("F3-ESM-MIB", "esmNameValuePairStorageType"), ("F3-ESM-MIB", "esmNameValuePairRowStatus"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    esmNameValuePairGroup = esmNameValuePairGroup.setStatus('current')
+mibBuilder.exportSymbols("F3-ESM-MIB", esmConfigStorageType=esmConfigStorageType, esmNameValuePairValue=esmNameValuePairValue, f3EsmCompliances=f3EsmCompliances, f3EsmConfigObjects=f3EsmConfigObjects, esmNameValuePairEntry=esmNameValuePairEntry, f3EsmConformance=f3EsmConformance, esmNameValuePairGroup=esmNameValuePairGroup, PYSNMP_MODULE_ID=f3ESMMIB, esmNameValuePairTable=esmNameValuePairTable, esmNameValuePairName=esmNameValuePairName, esmConfigGroup=esmConfigGroup, f3ESMMIB=f3ESMMIB, esmNameValuePairRowStatus=esmNameValuePairRowStatus, esmConfigTable=esmConfigTable, esmConfigEntry=esmConfigEntry, esmConfigAssociatedEntity=esmConfigAssociatedEntity, f3EsmGroups=f3EsmGroups, esmConfigRowStatus=esmConfigRowStatus, f3EsmCompliance=f3EsmCompliance, esmConfigIndex=esmConfigIndex, esmNameValuePairStorageType=esmNameValuePairStorageType)

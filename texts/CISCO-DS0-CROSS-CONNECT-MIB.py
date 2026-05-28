@@ -1,0 +1,61 @@
+#
+# PySNMP MIB module CISCO-DS0-CROSS-CONNECT-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-DS0-CROSS-CONNECT-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:57:31 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+Integer, ObjectIdentifier, OctetString = mibBuilder.importSymbols("ASN1", "Integer", "ObjectIdentifier", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueSizeConstraint, SingleValueConstraint, ConstraintsUnion, ConstraintsIntersection, ValueRangeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueSizeConstraint", "SingleValueConstraint", "ConstraintsUnion", "ConstraintsIntersection", "ValueRangeConstraint")
+ciscoMgmt, = mibBuilder.importSymbols("CISCO-SMI", "ciscoMgmt")
+InterfaceIndex, = mibBuilder.importSymbols("IF-MIB", "InterfaceIndex")
+NotificationGroup, ObjectGroup, ModuleCompliance = mibBuilder.importSymbols("SNMPv2-CONF", "NotificationGroup", "ObjectGroup", "ModuleCompliance")
+Integer32, IpAddress, Bits, iso, TimeTicks, Gauge32, ObjectIdentity, MibIdentifier, Counter64, NotificationType, ModuleIdentity, Unsigned32, Counter32, MibScalar, MibTable, MibTableRow, MibTableColumn = mibBuilder.importSymbols("SNMPv2-SMI", "Integer32", "IpAddress", "Bits", "iso", "TimeTicks", "Gauge32", "ObjectIdentity", "MibIdentifier", "Counter64", "NotificationType", "ModuleIdentity", "Unsigned32", "Counter32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn")
+RowStatus, TextualConvention, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "RowStatus", "TextualConvention", "DisplayString")
+ciscoDs0CrossConnectMIB = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 9, 9999))
+ciscoDs0CrossConnectMIB.setRevisions(('2003-03-05 00:00',))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    if mibBuilder.loadTexts: ciscoDs0CrossConnectMIB.setRevisionsDescriptions(('Initial version of the MIB module.',))
+if mibBuilder.loadTexts: ciscoDs0CrossConnectMIB.setLastUpdated('200303050000Z')
+if mibBuilder.loadTexts: ciscoDs0CrossConnectMIB.setOrganization('Cisco Systems, Inc.')
+if mibBuilder.loadTexts: ciscoDs0CrossConnectMIB.setContactInfo('Cisco Systems\n                   Customer Service\n\n                   Postal: 170 W. Tasman Drive\n                           San Jose, CA  95134\n                           USA\n\n\t\t   Tel: +1 800 553-NETS\n\n\t\t   E-mail: cs-voice@cisco.com')
+if mibBuilder.loadTexts: ciscoDs0CrossConnectMIB.setDescription('The MIB for Ds0 cross connection.\n\t')
+ciscoDs0CrossConnectMIBNotifs = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 9999, 0))
+ciscoDs0CrossConnectMIBObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1))
+ciscoDs0CrossConnectMIBConformance = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 9999, 2))
+cDs0CrossConnectConfig = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1))
+cds0CrossConnectConfigTable = MibTable((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1, 1), )
+if mibBuilder.loadTexts: cds0CrossConnectConfigTable.setStatus('current')
+if mibBuilder.loadTexts: cds0CrossConnectConfigTable.setDescription('This table is used to establish a DS0 cross connection.\n         A DS0 cross connect is established by binding a unique\n         DS0 group containing one or more DS0s of a single Ds1 \n         interface to another unique DS0 group containing one or \n         more DS0s of a single DS1 interface.  \n        ')
+cds0CrossConnectConfigEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1, 1, 1), ).setIndexNames((0, "CISCO-DS0-CROSS-CONNECT-MIB", "cds0Endpt1Ds1"), (0, "CISCO-DS0-CROSS-CONNECT-MIB", "cds0Endpt1Ds0Group"))
+if mibBuilder.loadTexts: cds0CrossConnectConfigEntry.setStatus('current')
+if mibBuilder.loadTexts: cds0CrossConnectConfigEntry.setDescription("An entry in cds0CrossConnectConfigTable table represents a DS0 \n         cross connection. The two end point of the connection are:\n            end point 1: cds0Endpt1Ds1 cds0Endpt1Ds0Group\n            end point 2: cds0Endpt2Ds1 cds0Endpt2Ds0Group\n\n         The end points of this connection should be entries\n         of ccasGrpCfgTable and 'ccasGrpCfgServiceType' of \n         of the entries should be 'tdmxconn'. The ccasGrpCfgTable is \n         defined in CISCO-CAS-IF-MIB.\n        ")
+cds0Endpt1Ds1 = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1, 1, 1, 1), InterfaceIndex())
+if mibBuilder.loadTexts: cds0Endpt1Ds1.setStatus('current')
+if mibBuilder.loadTexts: cds0Endpt1Ds1.setDescription("The value of this object equals to the 'ifIndex' of a\n         Ds1 interface.\n         This Ds1 interface is used as the first end point of the \n         Ds0 connection.\n        ")
+cds0Endpt1Ds0Group = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1, 1, 1, 2), Unsigned32().subtype(subtypeSpec=ValueRangeConstraint(0, 31)))
+if mibBuilder.loadTexts: cds0Endpt1Ds0Group.setStatus('current')
+if mibBuilder.loadTexts: cds0Endpt1Ds0Group.setDescription("The value of this object identifies a Ds0 group which contains \n         one of more Ds0(s) within the Ds1 interface represented by\n         'cDs0Endpt1Ds1'.\n         This Ds0 group is used as the first end point of the \n         Ds0 connection.\n        ")
+cds0Endpt2Ds1 = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1, 1, 1, 3), InterfaceIndex()).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: cds0Endpt2Ds1.setStatus('current')
+if mibBuilder.loadTexts: cds0Endpt2Ds1.setDescription("The value of this object equals to the 'ifIndex' of a\n         Ds1 interface.\n         This Ds1 interface is used as the second end point of the \n         Ds0 connection.\n        ")
+cds0Endpt2Ds0Group = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1, 1, 1, 4), Unsigned32().subtype(subtypeSpec=ValueRangeConstraint(0, 31))).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: cds0Endpt2Ds0Group.setStatus('current')
+if mibBuilder.loadTexts: cds0Endpt2Ds0Group.setDescription("The value of this object identifies a Ds0 group which contains \n         one of more Ds0(s) within the Ds1 interface represented by\n         'cDs0Endpt2Ds1'.\n         This Ds0 group is used as the second end point of the \n         Ds0 connection. \n        ")
+cds0ConnRowStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 9999, 1, 1, 1, 1, 5), RowStatus()).setMaxAccess("readcreate")
+if mibBuilder.loadTexts: cds0ConnRowStatus.setStatus('current')
+if mibBuilder.loadTexts: cds0ConnRowStatus.setDescription("This object is used to create or delete an entry.\n\n         The mandatory objects for creating an entry in this table:\n           'cds0Endpt2Ds1'\n           'cds0Endpt2Ds0Group'\n\n         The following objects are not allowed to be modified after \n         the entry to be added:\n           'cds0Endpt2Ds1'\n           'cds0Endpt2Ds0Group'\n        ")
+ciscoDs0CrossConnectMIBCompliances = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 9999, 2, 1))
+ciscoDs0CrossConnectMIBGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 9999, 2, 2))
+ciscoDs0CrossConnectMIBCompliance = ModuleCompliance((1, 3, 6, 1, 4, 1, 9, 9, 9999, 2, 1, 1)).setObjects(("CISCO-DS0-CROSS-CONNECT-MIB", "cDs0CrossConnectConfigGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoDs0CrossConnectMIBCompliance = ciscoDs0CrossConnectMIBCompliance.setStatus('current')
+if mibBuilder.loadTexts: ciscoDs0CrossConnectMIBCompliance.setDescription('The compliance statement for Cisco agents which implement\n         the CISCO-DSO-CROSS-CONNECT-MIB.')
+cDs0CrossConnectConfigGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 9, 9, 9999, 2, 2, 1)).setObjects(("CISCO-DS0-CROSS-CONNECT-MIB", "cds0Endpt2Ds1"), ("CISCO-DS0-CROSS-CONNECT-MIB", "cds0Endpt2Ds0Group"), ("CISCO-DS0-CROSS-CONNECT-MIB", "cds0ConnRowStatus"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    cDs0CrossConnectConfigGroup = cDs0CrossConnectConfigGroup.setStatus('current')
+if mibBuilder.loadTexts: cDs0CrossConnectConfigGroup.setDescription('A collection of objects for general configuration of  \n         Ds0 cross connection.')
+mibBuilder.exportSymbols("CISCO-DS0-CROSS-CONNECT-MIB", cds0Endpt1Ds1=cds0Endpt1Ds1, ciscoDs0CrossConnectMIBCompliances=ciscoDs0CrossConnectMIBCompliances, cDs0CrossConnectConfigGroup=cDs0CrossConnectConfigGroup, cds0CrossConnectConfigTable=cds0CrossConnectConfigTable, cds0Endpt2Ds0Group=cds0Endpt2Ds0Group, cDs0CrossConnectConfig=cDs0CrossConnectConfig, ciscoDs0CrossConnectMIBCompliance=ciscoDs0CrossConnectMIBCompliance, ciscoDs0CrossConnectMIBObjects=ciscoDs0CrossConnectMIBObjects, cds0Endpt1Ds0Group=cds0Endpt1Ds0Group, PYSNMP_MODULE_ID=ciscoDs0CrossConnectMIB, ciscoDs0CrossConnectMIB=ciscoDs0CrossConnectMIB, cds0ConnRowStatus=cds0ConnRowStatus, ciscoDs0CrossConnectMIBGroups=ciscoDs0CrossConnectMIBGroups, cds0Endpt2Ds1=cds0Endpt2Ds1, cds0CrossConnectConfigEntry=cds0CrossConnectConfigEntry, ciscoDs0CrossConnectMIBConformance=ciscoDs0CrossConnectMIBConformance, ciscoDs0CrossConnectMIBNotifs=ciscoDs0CrossConnectMIBNotifs)

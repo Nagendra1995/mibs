@@ -1,0 +1,133 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-SMI": [
+      "ciscoMgmt"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoSubscriberSessionTcMIB": {
+    "name": "ciscoSubscriberSessionTcMIB",
+    "oid": "1.3.6.1.4.1.9.9.785",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2007-09-26 00:00",
+        "description": "The initial version of the MIB module."
+      }
+    ]
+  },
+  "SubSessionType": {
+    "name": "SubSessionType",
+    "class": "textualconvention",
+    "type": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "all": 1,
+          "other": 2,
+          "pppSubscriber": 3,
+          "pppoeSubscriber": 4,
+          "l2tpSubscriber": 5,
+          "l2fSubscriber": 6,
+          "ipInterfaceSubscriber": 7,
+          "ipPktSubscriber": 8,
+          "ipDhcpv4Subscriber": 9,
+          "ipRadiusSubscriber": 10,
+          "l2MacSubscriber": 11,
+          "l2Dhcpv4Subscriber": 12,
+          "l2RadiusSubscriber": 13
+        }
+      }
+    },
+    "status": "current"
+  },
+  "SubSessionTypes": {
+    "name": "SubSessionTypes",
+    "class": "textualconvention",
+    "type": {
+      "type": "Bits",
+      "class": "type",
+      "bits": {
+        "pppSubscriber": 0,
+        "pppoeSubscriber": 1,
+        "l2tpSubscriber": 2,
+        "l2fSubscriber": 3,
+        "ipInterfaceSubscriber": 4,
+        "ipPktSubscriber": 5,
+        "ipDhcpv4Subscriber": 6,
+        "ipRadiusSubscriber": 7,
+        "l2MacSubscriber": 8,
+        "l2Dhcpv4Subscriber": 9,
+        "l2RadiusSubscriber": 10
+      }
+    },
+    "status": "current"
+  },
+  "SubSessionState": {
+    "name": "SubSessionState",
+    "class": "textualconvention",
+    "type": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "other": 1,
+          "pending": 2,
+          "up": 3
+        }
+      }
+    },
+    "status": "current"
+  },
+  "SubSessionRedundancyMode": {
+    "name": "SubSessionRedundancyMode",
+    "class": "textualconvention",
+    "type": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "none": 1,
+          "other": 2,
+          "active": 3,
+          "standby": 4
+        }
+      }
+    },
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-SUBSCRIBER-SESSION-TC-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:40 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-SUBSCRIBER-SESSION-TC-MIB"
+  }
+}

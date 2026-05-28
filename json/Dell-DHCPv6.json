@@ -1,0 +1,93 @@
+{
+  "imports": {
+    "class": "imports",
+    "Dell-MIB": [
+      "rnd"
+    ],
+    "IF-MIB": [
+      "InterfaceIndex",
+      "ifIndex"
+    ],
+    "INET-ADDRESS-MIB": [
+      "InetAddressIPv6",
+      "InetAddress",
+      "InetAddressType"
+    ],
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "Counter32",
+      "Bits",
+      "IpAddress",
+      "TimeTicks",
+      "Counter64",
+      "MibIdentifier",
+      "MODULE-IDENTITY",
+      "iso",
+      "NOTIFICATION-TYPE",
+      "OBJECT-IDENTITY",
+      "Integer32",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Unsigned32"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "RowStatus",
+      "DisplayString",
+      "TruthValue",
+      "MacAddress"
+    ]
+  },
+  "rlDhcpv6": {
+    "name": "rlDhcpv6",
+    "oid": "1.3.6.1.4.1.89.214",
+    "class": "moduleidentity"
+  },
+  "rlDhcpv6Common": {
+    "name": "rlDhcpv6Common",
+    "oid": "1.3.6.1.4.1.89.214.1",
+    "class": "objectidentity"
+  },
+  "rlDhcpv6Client": {
+    "name": "rlDhcpv6Client",
+    "oid": "1.3.6.1.4.1.89.214.2",
+    "class": "objectidentity"
+  },
+  "rlDhcpv6Relay": {
+    "name": "rlDhcpv6Relay",
+    "oid": "1.3.6.1.4.1.89.214.3",
+    "class": "objectidentity"
+  },
+  "rlDhcpv6DuidEn": {
+    "name": "rlDhcpv6DuidEn",
+    "oid": "1.3.6.1.4.1.89.214.1.1",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "OCTET STRING",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 7,
+            "max": 38
+          }
+        ]
+      }
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/dell/Dell-DHCPv6",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:56:37 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "Dell-DHCPv6"
+  }
+}

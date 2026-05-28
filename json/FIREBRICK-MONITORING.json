@@ -1,0 +1,128 @@
+{
+  "imports": {
+    "class": "imports",
+    "FIREBRICK-MIB": [
+      "firebrickNewStyle"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE",
+      "OBJECT-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "TimeTicks",
+      "iso",
+      "OBJECT-TYPE",
+      "MODULE-IDENTITY",
+      "IpAddress",
+      "Counter32",
+      "OBJECT-IDENTITY",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Counter64",
+      "Unsigned32",
+      "MibIdentifier",
+      "enterprises",
+      "Bits",
+      "Gauge32"
+    ],
+    "SNMPv2-TC": [
+      "TruthValue",
+      "TimeStamp",
+      "DisplayString",
+      "TEXTUAL-CONVENTION",
+      "TimeInterval"
+    ]
+  },
+  "fbMonitoringMib": {
+    "name": "fbMonitoringMib",
+    "oid": "1.3.6.1.4.1.24693.100.1",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2020-06-17 00:00",
+        "description": "Initial version of this MIB module"
+      }
+    ]
+  },
+  "fbMonReadingTable": {
+    "name": "fbMonReadingTable",
+    "oid": "1.3.6.1.4.1.24693.100.1.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "fbMonReadingEntry": {
+    "name": "fbMonReadingEntry",
+    "oid": "1.3.6.1.4.1.24693.100.1.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "indices": [
+      {
+        "module": "FIREBRICK-MONITORING",
+        "object": "fbMonReadingIndex",
+        "implied": 0
+      }
+    ],
+    "status": "current"
+  },
+  "fbMonReadingIndex": {
+    "name": "fbMonReadingIndex",
+    "oid": "1.3.6.1.4.1.24693.100.1.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Integer32",
+      "class": "type"
+    },
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "fbMonReadingType": {
+    "name": "fbMonReadingType",
+    "oid": "1.3.6.1.4.1.24693.100.1.1.1.2",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "DisplayString",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "fbMonReadingName": {
+    "name": "fbMonReadingName",
+    "oid": "1.3.6.1.4.1.24693.100.1.1.1.3",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "DisplayString",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "fbMonReadingValue": {
+    "name": "fbMonReadingValue",
+    "oid": "1.3.6.1.4.1.24693.100.1.1.1.4",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Integer32",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/firebrick/FIREBRICK-MONITORING",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:57:32 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "FIREBRICK-MONITORING"
+  }
+}

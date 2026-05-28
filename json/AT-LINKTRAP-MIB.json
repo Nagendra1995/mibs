@@ -1,0 +1,106 @@
+{
+  "imports": {
+    "class": "imports",
+    "AT-SMI-MIB": [
+      "sysinfo"
+    ],
+    "IF-MIB": [
+      "ifOperStatus",
+      "ifDescr",
+      "ifAdminStatus",
+      "ifIndex"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "NOTIFICATION-TYPE",
+      "Gauge32",
+      "MibIdentifier",
+      "Integer32",
+      "TimeTicks",
+      "Unsigned32",
+      "IpAddress",
+      "Counter32",
+      "Bits",
+      "OBJECT-TYPE",
+      "MODULE-IDENTITY",
+      "OBJECT-IDENTITY",
+      "iso",
+      "Counter64"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "atLinkTrap": {
+    "name": "atLinkTrap",
+    "oid": "1.3.6.1.4.1.207.8.4.4.3.25",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2014-04-04 00:00",
+        "description": "Initial version."
+      }
+    ]
+  },
+  "atLinkDown": {
+    "name": "atLinkDown",
+    "oid": "1.3.6.1.4.1.207.8.4.4.3.25.1",
+    "class": "notificationtype",
+    "objects": [
+      {
+        "module": "IF-MIB",
+        "object": "ifIndex"
+      },
+      {
+        "module": "IF-MIB",
+        "object": "ifAdminStatus"
+      },
+      {
+        "module": "IF-MIB",
+        "object": "ifOperStatus"
+      },
+      {
+        "module": "IF-MIB",
+        "object": "ifDescr"
+      }
+    ],
+    "status": "current"
+  },
+  "atLinkUp": {
+    "name": "atLinkUp",
+    "oid": "1.3.6.1.4.1.207.8.4.4.3.25.2",
+    "class": "notificationtype",
+    "objects": [
+      {
+        "module": "IF-MIB",
+        "object": "ifIndex"
+      },
+      {
+        "module": "IF-MIB",
+        "object": "ifAdminStatus"
+      },
+      {
+        "module": "IF-MIB",
+        "object": "ifOperStatus"
+      },
+      {
+        "module": "IF-MIB",
+        "object": "ifDescr"
+      }
+    ],
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/allied/AT-LINKTRAP-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:54:42 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "AT-LINKTRAP-MIB"
+  }
+}

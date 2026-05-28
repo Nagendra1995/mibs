@@ -1,0 +1,35 @@
+#
+# PySNMP MIB module CISCOSB-TIMEBASED-PORT-SHUTDOWN-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCOSB-TIMEBASED-PORT-SHUTDOWN-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:25 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+switch001, = mibBuilder.importSymbols("CISCOSB-MIB", "switch001")
+ifIndex, = mibBuilder.importSymbols("IF-MIB", "ifIndex")
+PortList, = mibBuilder.importSymbols("Q-BRIDGE-MIB", "PortList")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, ModuleIdentity, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "ModuleIdentity", "IpAddress", "MibIdentifier", "Bits")
+TextualConvention, TruthValue, DisplayString, RowStatus = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "TruthValue", "DisplayString", "RowStatus")
+rlTimeBasedPort = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208))
+rlTimeBasedPort.setRevisions(('2011-08-06 00:00',))
+if mibBuilder.loadTexts: rlTimeBasedPort.setLastUpdated('201108060000Z')
+if mibBuilder.loadTexts: rlTimeBasedPort.setOrganization('Cisco Systems, Inc.')
+rlTimeBasedPortVersion = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208, 1), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlTimeBasedPortVersion.setStatus('current')
+rlTimeBasedPortTable = MibTable((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208, 2), )
+if mibBuilder.loadTexts: rlTimeBasedPortTable.setStatus('current')
+rlTimeBasedPortEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208, 2, 1), ).setIndexNames((0, "IF-MIB", "ifIndex"), (0, "CISCOSB-TIMEBASED-PORT-SHUTDOWN-MIB", "rlTimeBasedPortTimeRangeName"))
+if mibBuilder.loadTexts: rlTimeBasedPortEntry.setStatus('current')
+rlTimeBasedPortTimeRangeName = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208, 2, 1, 1), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(1, 32)))
+if mibBuilder.loadTexts: rlTimeBasedPortTimeRangeName.setStatus('current')
+rlTimeBasedPortAction = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208, 2, 1, 2), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2))).clone(namedValues=NamedValues(("up", 1), ("down", 2)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlTimeBasedPortAction.setStatus('current')
+rlTimeBasedPortActive = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208, 2, 1, 3), TruthValue()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlTimeBasedPortActive.setStatus('current')
+rlTimeBasedPortRowStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 208, 2, 1, 4), RowStatus()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlTimeBasedPortRowStatus.setStatus('current')
+mibBuilder.exportSymbols("CISCOSB-TIMEBASED-PORT-SHUTDOWN-MIB", rlTimeBasedPortTable=rlTimeBasedPortTable, rlTimeBasedPortAction=rlTimeBasedPortAction, rlTimeBasedPortVersion=rlTimeBasedPortVersion, rlTimeBasedPortEntry=rlTimeBasedPortEntry, PYSNMP_MODULE_ID=rlTimeBasedPort, rlTimeBasedPort=rlTimeBasedPort, rlTimeBasedPortTimeRangeName=rlTimeBasedPortTimeRangeName, rlTimeBasedPortRowStatus=rlTimeBasedPortRowStatus, rlTimeBasedPortActive=rlTimeBasedPortActive)

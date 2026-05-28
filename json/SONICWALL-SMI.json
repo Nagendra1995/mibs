@@ -1,0 +1,96 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "TimeTicks",
+      "Bits",
+      "Unsigned32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "OBJECT-IDENTITY",
+      "Counter32",
+      "Gauge32",
+      "IpAddress",
+      "MibIdentifier",
+      "OBJECT-TYPE",
+      "MODULE-IDENTITY",
+      "Counter64",
+      "iso",
+      "enterprises"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "sonicwall": {
+    "name": "sonicwall",
+    "oid": "1.3.6.1.4.1.8741",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2017-01-06 00:00",
+        "description": "Updated company copyright and organization."
+      },
+      {
+        "revision": "2007-01-06 00:00",
+        "description": "Initial version."
+      }
+    ]
+  },
+  "sonicwallFw": {
+    "name": "sonicwallFw",
+    "oid": "1.3.6.1.4.1.8741.1",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "sonicwallCommon": {
+    "name": "sonicwallCommon",
+    "oid": "1.3.6.1.4.1.8741.2",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "sonicwallGMS": {
+    "name": "sonicwallGMS",
+    "oid": "1.3.6.1.4.1.8741.3",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "sonicwallEmailSec": {
+    "name": "sonicwallEmailSec",
+    "oid": "1.3.6.1.4.1.8741.4",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "sonicwallDataCenter": {
+    "name": "sonicwallDataCenter",
+    "oid": "1.3.6.1.4.1.8741.5",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "sonicwallSSLVPN": {
+    "name": "sonicwallSSLVPN",
+    "oid": "1.3.6.1.4.1.8741.6",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "sonicwallCDP": {
+    "name": "sonicwallCDP",
+    "oid": "1.3.6.1.4.1.8741.7",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/sonicwall/SONICWALL-SMI",
+      "Produced by pysmi-1.1.12 at Thu May 28 07:01:31 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "SONICWALL-SMI"
+  }
+}

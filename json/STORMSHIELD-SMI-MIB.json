@@ -1,0 +1,54 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "TimeTicks",
+      "iso",
+      "Bits",
+      "IpAddress",
+      "NOTIFICATION-TYPE",
+      "OBJECT-TYPE",
+      "MibIdentifier",
+      "OBJECT-IDENTITY",
+      "MODULE-IDENTITY",
+      "Counter64",
+      "enterprises",
+      "Unsigned32",
+      "Integer32",
+      "Gauge32",
+      "Counter32"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "stormshield": {
+    "name": "stormshield",
+    "oid": "1.3.6.1.4.1.11256",
+    "class": "objectidentity"
+  },
+  "stormshieldMIB": {
+    "name": "stormshieldMIB",
+    "oid": "1.3.6.1.4.1.11256.1",
+    "class": "objectidentity"
+  },
+  "snsNotifications": {
+    "name": "snsNotifications",
+    "oid": "1.3.6.1.4.1.11256.1.6",
+    "class": "objectidentity"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/stormshield/STORMSHIELD-SMI-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 07:01:35 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "STORMSHIELD-SMI-MIB"
+  }
+}

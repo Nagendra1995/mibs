@@ -1,0 +1,53 @@
+#
+# PySNMP MIB module CISCO-VISM-RSRC-PART-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-VISM-RSRC-PART-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:24 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+vismPort, = mibBuilder.importSymbols("BASIS-MIB", "vismPort")
+ciscoWan, = mibBuilder.importSymbols("CISCOWAN-SMI", "ciscoWan")
+ObjectGroup, ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ObjectGroup", "ModuleCompliance", "NotificationGroup")
+TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, ModuleIdentity, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "ModuleIdentity", "IpAddress", "MibIdentifier", "Bits")
+DisplayString, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TextualConvention")
+ciscoVismRsrcPartMIB = ModuleIdentity((1, 3, 6, 1, 4, 1, 351, 150, 93))
+ciscoVismRsrcPartMIB.setRevisions(('2003-12-09 00:00',))
+if mibBuilder.loadTexts: ciscoVismRsrcPartMIB.setLastUpdated('200312090000Z')
+if mibBuilder.loadTexts: ciscoVismRsrcPartMIB.setOrganization('Cisco Systems, Inc.')
+vismPortResPartCnfGrp = MibIdentifier((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2))
+vismPortResPartCnfGrpTable = MibTable((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1), )
+if mibBuilder.loadTexts: vismPortResPartCnfGrpTable.setStatus('current')
+vismPortResPartCnfGrpEntry = MibTableRow((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1), ).setIndexNames((0, "CISCO-VISM-RSRC-PART-MIB", "vismResPartPortNum"), (0, "CISCO-VISM-RSRC-PART-MIB", "vismResPartCtrlrNum"))
+if mibBuilder.loadTexts: vismPortResPartCnfGrpEntry.setStatus('current')
+vismResPartPortNum = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 1), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 2147483647))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: vismResPartPortNum.setStatus('current')
+vismResPartCtrlrNum = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 2), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2, 3))).clone(namedValues=NamedValues(("par", 1), ("pnni", 2), ("tag", 3)))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: vismResPartCtrlrNum.setStatus('current')
+vismResPartRowStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 3), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2, 3))).clone(namedValues=NamedValues(("add", 1), ("del", 2), ("mod", 3)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: vismResPartRowStatus.setStatus('current')
+vismResPartNumOfLcnAvail = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 4), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 380))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: vismResPartNumOfLcnAvail.setStatus('current')
+vismResPartLcnLow = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 5), Integer32().subtype(subtypeSpec=ValueRangeConstraint(131, 510)).clone(131)).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: vismResPartLcnLow.setStatus('current')
+vismResPartLcnHigh = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 6), Integer32().subtype(subtypeSpec=ValueRangeConstraint(131, 510)).clone(510)).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: vismResPartLcnHigh.setStatus('current')
+vismResPartIngrPctBW = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 7), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 100)).clone(100)).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: vismResPartIngrPctBW.setStatus('current')
+vismResPartEgrPctBW = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 8), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 100)).clone(100)).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: vismResPartEgrPctBW.setStatus('current')
+vismResPartCtrlrID = MibTableColumn((1, 3, 6, 1, 4, 1, 351, 110, 5, 5, 2, 2, 1, 1, 9), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 255)).clone(2)).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: vismResPartCtrlrID.setStatus('current')
+ciscoVismRsrcPartMIBConformance = MibIdentifier((1, 3, 6, 1, 4, 1, 351, 150, 93, 2))
+ciscoVismRsrcPartMIBGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 351, 150, 93, 2, 1))
+ciscoVismRsrcPartMIBCompliances = MibIdentifier((1, 3, 6, 1, 4, 1, 351, 150, 93, 2, 2))
+ciscoVismRsrcPartCompliance = ModuleCompliance((1, 3, 6, 1, 4, 1, 351, 150, 93, 2, 2, 1)).setObjects(("CISCO-VISM-RSRC-PART-MIB", "ciscoVismRsrcPartGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoVismRsrcPartCompliance = ciscoVismRsrcPartCompliance.setStatus('current')
+ciscoVismRsrcPartGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 351, 150, 93, 2, 1, 1)).setObjects(("CISCO-VISM-RSRC-PART-MIB", "vismResPartPortNum"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartCtrlrNum"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartRowStatus"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartNumOfLcnAvail"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartLcnLow"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartLcnHigh"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartIngrPctBW"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartEgrPctBW"), ("CISCO-VISM-RSRC-PART-MIB", "vismResPartCtrlrID"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    ciscoVismRsrcPartGroup = ciscoVismRsrcPartGroup.setStatus('current')
+mibBuilder.exportSymbols("CISCO-VISM-RSRC-PART-MIB", vismResPartNumOfLcnAvail=vismResPartNumOfLcnAvail, ciscoVismRsrcPartCompliance=ciscoVismRsrcPartCompliance, vismResPartLcnLow=vismResPartLcnLow, vismResPartPortNum=vismResPartPortNum, vismResPartEgrPctBW=vismResPartEgrPctBW, ciscoVismRsrcPartMIBGroups=ciscoVismRsrcPartMIBGroups, PYSNMP_MODULE_ID=ciscoVismRsrcPartMIB, vismResPartLcnHigh=vismResPartLcnHigh, vismResPartRowStatus=vismResPartRowStatus, vismPortResPartCnfGrp=vismPortResPartCnfGrp, ciscoVismRsrcPartMIBConformance=ciscoVismRsrcPartMIBConformance, vismPortResPartCnfGrpEntry=vismPortResPartCnfGrpEntry, ciscoVismRsrcPartMIB=ciscoVismRsrcPartMIB, ciscoVismRsrcPartMIBCompliances=ciscoVismRsrcPartMIBCompliances, vismResPartCtrlrNum=vismResPartCtrlrNum, vismResPartCtrlrID=vismResPartCtrlrID, vismResPartIngrPctBW=vismResPartIngrPctBW, ciscoVismRsrcPartGroup=ciscoVismRsrcPartGroup, vismPortResPartCnfGrpTable=vismPortResPartCnfGrpTable)

@@ -1,0 +1,38 @@
+#
+# PySNMP MIB module LANOPTICS-ETHERNET-OPTION-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/LANOPTICS-ETHERNET-OPTION-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:57:32 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+Integer, ObjectIdentifier, OctetString = mibBuilder.importSymbols("ASN1", "Integer", "ObjectIdentifier", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueSizeConstraint, SingleValueConstraint, ConstraintsUnion, ConstraintsIntersection, ValueRangeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueSizeConstraint", "SingleValueConstraint", "ConstraintsUnion", "ConstraintsIntersection", "ValueRangeConstraint")
+NotificationGroup, ModuleCompliance = mibBuilder.importSymbols("SNMPv2-CONF", "NotificationGroup", "ModuleCompliance")
+Integer32, IpAddress, Bits, iso, TimeTicks, Gauge32, ObjectIdentity, MibIdentifier, Counter64, NotificationType, enterprises, ModuleIdentity, Unsigned32, Counter32, MibScalar, MibTable, MibTableRow, MibTableColumn = mibBuilder.importSymbols("SNMPv2-SMI", "Integer32", "IpAddress", "Bits", "iso", "TimeTicks", "Gauge32", "ObjectIdentity", "MibIdentifier", "Counter64", "NotificationType", "enterprises", "ModuleIdentity", "Unsigned32", "Counter32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn")
+TextualConvention, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "DisplayString")
+lanOptics = MibIdentifier((1, 3, 6, 1, 4, 1, 224))
+lanOpticsDot3Monitor = MibIdentifier((1, 3, 6, 1, 4, 1, 224, 3))
+etAlertsLevel = MibScalar((1, 3, 6, 1, 4, 1, 224, 3, 1), OctetString()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: etAlertsLevel.setStatus('mandatory')
+if mibBuilder.loadTexts: etAlertsLevel.setDescription("An array of 6 WORDs (16 bits) values that determines the\n        alerts' thresholds for this agent.")
+etAlertsBuffer = MibScalar((1, 3, 6, 1, 4, 1, 224, 3, 2), OctetString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: etAlertsBuffer.setStatus('mandatory')
+if mibBuilder.loadTexts: etAlertsBuffer.setDescription('A buffer holding a list of the last Ethernet manager specific \n        alerts (traps), in an internal representation.')
+etFullStatisticsBuffer = MibScalar((1, 3, 6, 1, 4, 1, 224, 3, 3), OctetString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: etFullStatisticsBuffer.setStatus('mandatory')
+if mibBuilder.loadTexts: etFullStatisticsBuffer.setDescription('A buffer holding a full statistics information of a certain Ethernet port, in internal representation.')
+etResetBuffers = MibScalar((1, 3, 6, 1, 4, 1, 224, 3, 4), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1))).clone(namedValues=NamedValues(("reset", 1)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: etResetBuffers.setStatus('mandatory')
+if mibBuilder.loadTexts: etResetBuffers.setDescription('Setting this value to 1 will flush the alerts and full statistics buffers of this agent')
+etSlotsTable = MibTable((1, 3, 6, 1, 4, 1, 224, 3, 5), )
+if mibBuilder.loadTexts: etSlotsTable.setStatus('mandatory')
+if mibBuilder.loadTexts: etSlotsTable.setDescription('Ethernet information per slot')
+pysmiFakeCol1008 = MibTableColumn((1, 3, 6, 1, 4, 1, 224, 3, 5, 1) + (1008, ), Integer32())
+etSlotsEntry = MibTableRow((1, 3, 6, 1, 4, 1, 224, 3, 5, 1), ).setIndexNames((0, "LANOPTICS-ETHERNET-OPTION-MIB", "pysmiFakeCol1008"))
+if mibBuilder.loadTexts: etSlotsEntry.setStatus('mandatory')
+if mibBuilder.loadTexts: etSlotsEntry.setDescription('A slot entry containing low level information of an Ethernet the card in the slot.')
+etSlotPollStruct = MibTableColumn((1, 3, 6, 1, 4, 1, 224, 3, 5, 1, 1), OctetString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: etSlotPollStruct.setStatus('mandatory')
+if mibBuilder.loadTexts: etSlotPollStruct.setDescription('A structure holding in internal representation, the detailed status of the Ethernet module in this slot')
+mibBuilder.exportSymbols("LANOPTICS-ETHERNET-OPTION-MIB", etSlotsTable=etSlotsTable, lanOptics=lanOptics, etSlotsEntry=etSlotsEntry, etSlotPollStruct=etSlotPollStruct, etAlertsLevel=etAlertsLevel, etAlertsBuffer=etAlertsBuffer, pysmiFakeCol1008=pysmiFakeCol1008, lanOpticsDot3Monitor=lanOpticsDot3Monitor, etResetBuffers=etResetBuffers, etFullStatisticsBuffer=etFullStatisticsBuffer)

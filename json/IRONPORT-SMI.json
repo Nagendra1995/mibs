@@ -1,0 +1,64 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "enterprises",
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ironPort": {
+    "name": "ironPort",
+    "oid": "1.3.6.1.4.1.15497",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2011-05-02 16:00",
+        "description": "Cleaned up SMI definition."
+      },
+      {
+        "revision": "2005-06-17 00:00",
+        "description": "Initial revision."
+      }
+    ]
+  },
+  "asyncOSAppliances": {
+    "name": "asyncOSAppliances",
+    "oid": "1.3.6.1.4.1.15497.1",
+    "class": "objectidentity"
+  },
+  "asyncOSMail": {
+    "name": "asyncOSMail",
+    "oid": "1.3.6.1.4.1.15497.1.1",
+    "class": "objectidentity"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/IRONPORT-SMI",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:40 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "IRONPORT-SMI"
+  }
+}

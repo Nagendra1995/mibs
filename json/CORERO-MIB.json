@@ -1,0 +1,66 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "Bits",
+      "Unsigned32",
+      "Integer32",
+      "IpAddress",
+      "TimeTicks",
+      "OBJECT-TYPE",
+      "iso",
+      "NOTIFICATION-TYPE",
+      "MODULE-IDENTITY",
+      "OBJECT-IDENTITY",
+      "Counter64",
+      "Gauge32",
+      "enterprises",
+      "Counter32",
+      "MibIdentifier"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "corero": {
+    "name": "corero",
+    "oid": "1.3.6.1.4.1.41036",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2017-06-16 00:00",
+        "description": "Updated contact info."
+      },
+      {
+        "revision": "2014-04-24 00:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "coreroRegistrations": {
+    "name": "coreroRegistrations",
+    "oid": "1.3.6.1.4.1.41036.1",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "coreroProducts": {
+    "name": "coreroProducts",
+    "oid": "1.3.6.1.4.1.41036.2",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/corero/CORERO-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:55:53 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CORERO-MIB"
+  }
+}

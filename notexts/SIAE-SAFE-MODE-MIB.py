@@ -1,0 +1,36 @@
+#
+# PySNMP MIB module SIAE-SAFE-MODE-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/siae/SIAE-SAFE-MODE-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 07:01:20 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, Integer, ObjectIdentifier = mibBuilder.importSymbols("ASN1", "OctetString", "Integer", "ObjectIdentifier")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+AlarmStatus, AlarmSeverityCode = mibBuilder.importSymbols("SIAE-ALARM-MIB", "AlarmStatus", "AlarmSeverityCode")
+siaeMib, = mibBuilder.importSymbols("SIAE-TREE-MIB", "siaeMib")
+NotificationGroup, ModuleCompliance = mibBuilder.importSymbols("SNMPv2-CONF", "NotificationGroup", "ModuleCompliance")
+iso, Integer32, NotificationType, IpAddress, TimeTicks, Unsigned32, ModuleIdentity, Gauge32, Bits, Counter32, MibScalar, MibTable, MibTableRow, MibTableColumn, MibIdentifier, ObjectIdentity, Counter64 = mibBuilder.importSymbols("SNMPv2-SMI", "iso", "Integer32", "NotificationType", "IpAddress", "TimeTicks", "Unsigned32", "ModuleIdentity", "Gauge32", "Bits", "Counter32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "MibIdentifier", "ObjectIdentity", "Counter64")
+TextualConvention, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "DisplayString")
+safeMode = ModuleIdentity((1, 3, 6, 1, 4, 1, 3373, 1103, 99))
+safeMode.setRevisions(('2016-03-10 00:00',))
+if mibBuilder.loadTexts: safeMode.setLastUpdated('201603100000Z')
+if mibBuilder.loadTexts: safeMode.setOrganization('SIAE MICROELETTRONICA spa')
+safeModeMibVersion = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 1), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: safeModeMibVersion.setStatus('current')
+safeModeAlarm = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 2), AlarmStatus()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: safeModeAlarm.setStatus('current')
+safeModeAlarmSeverityCode = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 3), AlarmSeverityCode().clone('minorTrapEnable')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: safeModeAlarmSeverityCode.setStatus('current')
+safeModeStatus = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 4), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2, 3, 4, 5, 6))).clone(namedValues=NamedValues(("safeModeStatusInactive", 1), ("safeModeStatusNoAuxService", 2), ("safeModeStatusLinkMngmt", 3), ("safeModeStatusSiteMngmt", 4), ("safeModeStatusSiteDefault", 5), ("safeModeStatusSiteRescue", 6)))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: safeModeStatus.setStatus('current')
+safeModeRescueAdminStatus = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 5), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2))).clone(namedValues=NamedValues(("disable", 1), ("enable", 2))).clone('enable')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: safeModeRescueAdminStatus.setStatus('current')
+safeModeRescuePwd = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 6), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(1, 31))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: safeModeRescuePwd.setStatus('current')
+safeModeRescueIpAddress = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 7), IpAddress().clone(hexValue="ac14fd0d")).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: safeModeRescueIpAddress.setStatus('current')
+safeModeRescueIpNetMask = MibScalar((1, 3, 6, 1, 4, 1, 3373, 1103, 99, 8), IpAddress()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: safeModeRescueIpNetMask.setStatus('current')
+mibBuilder.exportSymbols("SIAE-SAFE-MODE-MIB", safeModeRescueAdminStatus=safeModeRescueAdminStatus, safeModeAlarmSeverityCode=safeModeAlarmSeverityCode, safeModeRescuePwd=safeModeRescuePwd, safeModeRescueIpAddress=safeModeRescueIpAddress, safeModeStatus=safeModeStatus, safeModeMibVersion=safeModeMibVersion, PYSNMP_MODULE_ID=safeMode, safeModeAlarm=safeModeAlarm, safeModeRescueIpNetMask=safeModeRescueIpNetMask, safeMode=safeMode)

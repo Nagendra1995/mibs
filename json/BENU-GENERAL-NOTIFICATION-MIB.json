@@ -1,0 +1,75 @@
+{
+  "imports": {
+    "class": "imports",
+    "BENU-PLATFORM-MIB": [
+      "benuPlatform"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "Unsigned32",
+      "iso",
+      "OBJECT-IDENTITY",
+      "NOTIFICATION-TYPE",
+      "TimeTicks",
+      "Integer32",
+      "OBJECT-TYPE",
+      "mib-2",
+      "Bits",
+      "Counter32",
+      "IpAddress",
+      "MibIdentifier",
+      "Gauge32",
+      "MODULE-IDENTITY",
+      "Counter64"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "benuGeneralNotif": {
+    "name": "benuGeneralNotif",
+    "oid": "1.3.6.1.4.1.39406.1.4",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2014-12-15 00:00",
+        "description": "Changed bGeneralNotifyMIBTraps from index 2 to 0"
+      }
+    ]
+  },
+  "bGeneralNotifyMIBObjects": {
+    "name": "bGeneralNotifyMIBObjects",
+    "oid": "1.3.6.1.4.1.39406.1.4.1",
+    "class": "objectidentity"
+  },
+  "bGeneralNotifyMIBTraps": {
+    "name": "bGeneralNotifyMIBTraps",
+    "oid": "1.3.6.1.4.1.39406.1.4.0",
+    "class": "objectidentity"
+  },
+  "bNotifyAgentShutDown": {
+    "name": "bNotifyAgentShutDown",
+    "oid": "1.3.6.1.4.1.39406.1.4.0.1",
+    "class": "notificationtype",
+    "status": "current"
+  },
+  "bNotifyAgentRestart": {
+    "name": "bNotifyAgentRestart",
+    "oid": "1.3.6.1.4.1.39406.1.4.0.2",
+    "class": "notificationtype",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/benuos/BENU-GENERAL-NOTIFICATION-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:55:18 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "BENU-GENERAL-NOTIFICATION-MIB"
+  }
+}

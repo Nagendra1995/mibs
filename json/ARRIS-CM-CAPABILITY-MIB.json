@@ -1,0 +1,66 @@
+{
+  "imports": {
+    "class": "imports",
+    "ARRIS-MIB": [
+      "arrisProdIdCM"
+    ],
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "Counter32",
+      "NOTIFICATION-TYPE",
+      "Counter64",
+      "Bits",
+      "Gauge32",
+      "Unsigned32",
+      "Integer32",
+      "TimeTicks",
+      "OBJECT-TYPE",
+      "IpAddress",
+      "MibIdentifier",
+      "MODULE-IDENTITY",
+      "iso",
+      "OBJECT-IDENTITY"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "modemCapabilities": {
+    "name": "modemCapabilities",
+    "oid": "1.3.6.1.4.1.4115.1.3.20",
+    "class": "moduleidentity"
+  },
+  "modemCapabilitiesObjects": {
+    "name": "modemCapabilitiesObjects",
+    "oid": "1.3.6.1.4.1.4115.1.3.20.1",
+    "class": "objectidentity"
+  },
+  "modemAgentDocsis10": {
+    "name": "modemAgentDocsis10",
+    "oid": "1.3.6.1.4.1.4115.1.3.20.1.1",
+    "class": "objectidentity"
+  },
+  "modemAgentDocsis11": {
+    "name": "modemAgentDocsis11",
+    "oid": "1.3.6.1.4.1.4115.1.3.20.1.2",
+    "class": "objectidentity"
+  },
+  "modemAgentDocsis20": {
+    "name": "modemAgentDocsis20",
+    "oid": "1.3.6.1.4.1.4115.1.3.20.1.3",
+    "class": "objectidentity"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/arris/ARRIS-CM-CAPABILITY-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:55:01 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "ARRIS-CM-CAPABILITY-MIB"
+  }
+}

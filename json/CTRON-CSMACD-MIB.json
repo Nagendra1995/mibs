@@ -1,0 +1,217 @@
+{
+  "imports": {
+    "class": "imports",
+    "CTRON-MIB-NAMES": [
+      "ctCSMACD"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "MODULE-IDENTITY",
+      "IpAddress",
+      "Counter32",
+      "Bits",
+      "OBJECT-TYPE",
+      "TimeTicks",
+      "Unsigned32",
+      "NOTIFICATION-TYPE",
+      "Gauge32",
+      "OBJECT-IDENTITY",
+      "Integer32",
+      "iso"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ctFnbCSMACD": {
+    "name": "ctFnbCSMACD",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.1",
+    "class": "objectidentity"
+  },
+  "ctFnbPortConnect": {
+    "name": "ctFnbPortConnect",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2",
+    "class": "objectidentity"
+  },
+  "ctFnbCSMACDTable": {
+    "name": "ctFnbCSMACDTable",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.1.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "mandatory"
+  },
+  "ctFnbCSMACDEntry": {
+    "name": "ctFnbCSMACDEntry",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.1.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "indices": [
+      {
+        "module": "CTRON-CSMACD-MIB",
+        "object": "ctFnbCSMACDIndex",
+        "implied": 0
+      }
+    ],
+    "status": "mandatory"
+  },
+  "ctFnbCSMACDIndex": {
+    "name": "ctFnbCSMACDIndex",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.1.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-write",
+    "status": "mandatory"
+  },
+  "ctFnbConnect": {
+    "name": "ctFnbConnect",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.1.1.1.2",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "connectB": 1,
+          "connectC": 2,
+          "disconnect": 3,
+          "connectA": 4,
+          "subnetB": 5,
+          "subnetC": 6,
+          "multiChannel": 7,
+          "frontpanel": 8
+        }
+      }
+    },
+    "maxaccess": "read-write",
+    "status": "mandatory"
+  },
+  "ctFnbPortChanges": {
+    "name": "ctFnbPortChanges",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.1.1.1.3",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Counter",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "ctFnbPortConnectTable": {
+    "name": "ctFnbPortConnectTable",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "mandatory"
+  },
+  "ctFnbPortConnectEntry": {
+    "name": "ctFnbPortConnectEntry",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "indices": [
+      {
+        "module": "CTRON-CSMACD-MIB",
+        "object": "ctFnbPortConnectBoardIndex",
+        "implied": 0
+      },
+      {
+        "module": "CTRON-CSMACD-MIB",
+        "object": "ctFnbPortConnectPortIndex",
+        "implied": 0
+      }
+    ],
+    "status": "mandatory"
+  },
+  "ctFnbPortConnectBoardIndex": {
+    "name": "ctFnbPortConnectBoardIndex",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "ctFnbPortConnectPortIndex": {
+    "name": "ctFnbPortConnectPortIndex",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2.1.1.2",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "ctFnbPortConnectPortAssignment": {
+    "name": "ctFnbPortConnectPortAssignment",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2.1.1.3",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "connectA": 1,
+          "connectB": 2,
+          "connectC": 3
+        }
+      }
+    },
+    "maxaccess": "read-write",
+    "status": "mandatory"
+  },
+  "ctFnbPortCompID": {
+    "name": "ctFnbPortCompID",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2.1.1.4",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "ctFnbPortConnectionChanges": {
+    "name": "ctFnbPortConnectionChanges",
+    "oid": "1.3.6.1.4.1.52.4.1.2.4.1.2.2",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Counter",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/enterasys/CTRON-CSMACD-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:57:17 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CTRON-CSMACD-MIB"
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "imports": {
+    "class": "imports",
+    "CTRON-SFPS-INCLUDE-MIB": [
+      "sfpsResetNVRAM",
+      "sfpsFloodCountersReset",
+      "sfpsFloodCounters",
+      "sfpsIsolatedSwitch"
+    ],
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "MODULE-IDENTITY",
+      "IpAddress",
+      "Counter32",
+      "Bits",
+      "TimeTicks",
+      "OBJECT-TYPE",
+      "Unsigned32",
+      "NOTIFICATION-TYPE",
+      "Gauge32",
+      "OBJECT-IDENTITY",
+      "Integer32",
+      "iso"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "SfpsAddress": {
+    "name": "SfpsAddress",
+    "class": "type",
+    "type": {
+      "type": "OCTET STRING",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 6,
+            "max": 6
+          }
+        ]
+      }
+    }
+  },
+  "sfpsFloodCountersTable": {
+    "name": "sfpsFloodCountersTable",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersEntry": {
+    "name": "sfpsFloodCountersEntry",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "indices": [
+      {
+        "module": "CTRON-SFPS-DIAGSTATS-MIB",
+        "object": "sfpsFloodCountersSource",
+        "implied": 0
+      }
+    ],
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersSource": {
+    "name": "sfpsFloodCountersSource",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "SfpsAddress",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersNumFloods": {
+    "name": "sfpsFloodCountersNumFloods",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1.2",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersLastSeqNum": {
+    "name": "sfpsFloodCountersLastSeqNum",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1.3",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersNumDrops": {
+    "name": "sfpsFloodCountersNumDrops",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1.4",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersLastDropTime": {
+    "name": "sfpsFloodCountersLastDropTime",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1.5",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "TimeTicks",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersMaxDrops": {
+    "name": "sfpsFloodCountersMaxDrops",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1.6",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersMaxDropsTime": {
+    "name": "sfpsFloodCountersMaxDropsTime",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.1.1.1.7",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "TimeTicks",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersResetReset": {
+    "name": "sfpsFloodCountersResetReset",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.2.1",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-write",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersTotalDropped": {
+    "name": "sfpsFloodCountersTotalDropped",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.2.2",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersTotalRunts": {
+    "name": "sfpsFloodCountersTotalRunts",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.2.3",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersTotalSelfOrig": {
+    "name": "sfpsFloodCountersTotalSelfOrig",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.2.4",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsFloodCountersNonNetPort": {
+    "name": "sfpsFloodCountersNonNetPort",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.2.5",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsIsolatedSwitchIsolatedSwitch": {
+    "name": "sfpsIsolatedSwitchIsolatedSwitch",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.5.1",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "yes": 1
+        }
+      }
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsIsolatedSwitchResetCounters": {
+    "name": "sfpsIsolatedSwitchResetCounters",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.5.2",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-write",
+    "status": "mandatory"
+  },
+  "sfpsIsolatedSwitchINBDropped": {
+    "name": "sfpsIsolatedSwitchINBDropped",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.5.3",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsIsolatedSwitchINBNotSent": {
+    "name": "sfpsIsolatedSwitchINBNotSent",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.2.5.4",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsResetNVRAMPercentNvramAvailable": {
+    "name": "sfpsResetNVRAMPercentNvramAvailable",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.3.1",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsResetNVRAMTotalNVRAM": {
+    "name": "sfpsResetNVRAMTotalNVRAM",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.3.2",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "mandatory"
+  },
+  "sfpsResetNVRAMOnetoResetNvramAndRestoreIP": {
+    "name": "sfpsResetNVRAMOnetoResetNvramAndRestoreIP",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.3.3",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-write",
+    "status": "mandatory"
+  },
+  "sfpsResetNVRAMDelayTimer": {
+    "name": "sfpsResetNVRAMDelayTimer",
+    "oid": "1.3.6.1.4.1.52.4.2.4.2.2.6.3.4",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "INTEGER",
+      "class": "type"
+    },
+    "maxaccess": "read-write",
+    "status": "mandatory"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/enterasys/CTRON-SFPS-DIAGSTATS-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:57:17 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CTRON-SFPS-DIAGSTATS-MIB"
+  }
+}

@@ -1,0 +1,51 @@
+#
+# PySNMP MIB module MITEL-APPCMN-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/mitel/MITEL-APPCMN-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:59:37 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+ObjectIdentifier, OctetString, Integer = mibBuilder.importSymbols("ASN1", "ObjectIdentifier", "OctetString", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueRangeConstraint, ConstraintsIntersection, SingleValueConstraint, ValueSizeConstraint, ConstraintsUnion = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueRangeConstraint", "ConstraintsIntersection", "SingleValueConstraint", "ValueSizeConstraint", "ConstraintsUnion")
+ItuPerceivedSeverity, = mibBuilder.importSymbols("MITEL-CMNALM-MIB", "ItuPerceivedSeverity")
+mitelPropApplications, mitelIdentification, mitelConfCompliances, mitelConfGroups = mibBuilder.importSymbols("MITEL-MIB", "mitelPropApplications", "mitelIdentification", "mitelConfCompliances", "mitelConfGroups")
+ObjectGroup, ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ObjectGroup", "ModuleCompliance", "NotificationGroup")
+Gauge32, iso, TimeTicks, IpAddress, MibIdentifier, Counter32, Counter64, NotificationType, Unsigned32, Bits, ModuleIdentity, ObjectIdentity, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn = mibBuilder.importSymbols("SNMPv2-SMI", "Gauge32", "iso", "TimeTicks", "IpAddress", "MibIdentifier", "Counter32", "Counter64", "NotificationType", "Unsigned32", "Bits", "ModuleIdentity", "ObjectIdentity", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn")
+DisplayString, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TextualConvention")
+mitelAppCommon = ModuleIdentity((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2))
+mitelAppCommon.setRevisions(('2014-02-11 12:00', '2005-02-21 21:34', '2004-01-30 00:00',))
+if mibBuilder.loadTexts: mitelAppCommon.setLastUpdated('201402111200Z')
+if mibBuilder.loadTexts: mitelAppCommon.setOrganization('MITEL Networks Corporation')
+mitelAppCmnObjects = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1))
+if mibBuilder.loadTexts: mitelAppCmnObjects.setStatus('current')
+mitelAppTable = MibTable((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1), )
+if mibBuilder.loadTexts: mitelAppTable.setStatus('current')
+mitelAppTableEntry = MibTableRow((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1, 1), ).setIndexNames((0, "MITEL-APPCMN-MIB", "mitelAppTblProductOid"))
+if mibBuilder.loadTexts: mitelAppTableEntry.setStatus('current')
+mitelAppTblProductOid = MibTableColumn((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1, 1, 1), ObjectIdentifier()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: mitelAppTblProductOid.setStatus('current')
+mitelAppTblProductManufacturer = MibTableColumn((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1, 1, 2), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: mitelAppTblProductManufacturer.setStatus('current')
+mitelAppTblProductName = MibTableColumn((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1, 1, 3), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: mitelAppTblProductName.setStatus('current')
+mitelAppTblProductVersion = MibTableColumn((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1, 1, 4), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: mitelAppTblProductVersion.setStatus('current')
+mitelAppTblProductDescr = MibTableColumn((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1, 1, 5), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: mitelAppTblProductDescr.setStatus('current')
+mitelAppTblAppAlrmStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 1, 1, 6), ItuPerceivedSeverity()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: mitelAppTblAppAlrmStatus.setStatus('current')
+mitelAppNumberOfApps = MibScalar((1, 3, 6, 1, 4, 1, 1027, 4, 1, 2, 1, 2), Integer32().subtype(subtypeSpec=ValueRangeConstraint(0, 65535))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: mitelAppNumberOfApps.setStatus('current')
+mitelGrpAppCommon = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 5, 2, 3))
+if mibBuilder.loadTexts: mitelGrpAppCommon.setStatus('current')
+mitelComplAppCommon = ObjectIdentity((1, 3, 6, 1, 4, 1, 1027, 5, 1, 5))
+if mibBuilder.loadTexts: mitelComplAppCommon.setStatus('current')
+mitelComplAppCmn = ModuleCompliance((1, 3, 6, 1, 4, 1, 1027, 5, 1, 5, 1)).setObjects(("MITEL-APPCMN-MIB", "mitelGrpAppCmn"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    mitelComplAppCmn = mitelComplAppCmn.setStatus('current')
+mitelGrpAppCmn = ObjectGroup((1, 3, 6, 1, 4, 1, 1027, 5, 2, 3, 1)).setObjects(("MITEL-APPCMN-MIB", "mitelAppTblProductOid"), ("MITEL-APPCMN-MIB", "mitelAppTblProductManufacturer"), ("MITEL-APPCMN-MIB", "mitelAppTblProductName"), ("MITEL-APPCMN-MIB", "mitelAppTblProductVersion"), ("MITEL-APPCMN-MIB", "mitelAppTblProductDescr"), ("MITEL-APPCMN-MIB", "mitelAppTblAppAlrmStatus"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    mitelGrpAppCmn = mitelGrpAppCmn.setStatus('current')
+mibBuilder.exportSymbols("MITEL-APPCMN-MIB", mitelAppTblProductOid=mitelAppTblProductOid, mitelAppTableEntry=mitelAppTableEntry, PYSNMP_MODULE_ID=mitelAppCommon, mitelComplAppCommon=mitelComplAppCommon, mitelComplAppCmn=mitelComplAppCmn, mitelAppNumberOfApps=mitelAppNumberOfApps, mitelAppTable=mitelAppTable, mitelGrpAppCommon=mitelGrpAppCommon, mitelAppCommon=mitelAppCommon, mitelAppTblProductManufacturer=mitelAppTblProductManufacturer, mitelAppTblProductName=mitelAppTblProductName, mitelAppTblProductVersion=mitelAppTblProductVersion, mitelAppTblProductDescr=mitelAppTblProductDescr, mitelGrpAppCmn=mitelGrpAppCmn, mitelAppTblAppAlrmStatus=mitelAppTblAppAlrmStatus, mitelAppCmnObjects=mitelAppCmnObjects)

@@ -1,0 +1,92 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "iso",
+      "MibIdentifier",
+      "TimeTicks",
+      "OBJECT-TYPE",
+      "NOTIFICATION-TYPE",
+      "IpAddress",
+      "Gauge32",
+      "MODULE-IDENTITY",
+      "enterprises",
+      "Bits",
+      "Unsigned32",
+      "Counter64",
+      "Integer32",
+      "Counter32",
+      "OBJECT-IDENTITY"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "ubiquoss": {
+    "name": "ubiquoss",
+    "oid": "1.3.6.1.4.1.7800",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "1906-07-13 00:00",
+        "description": "New oid assignments for Ubiquoss MIB."
+      },
+      {
+        "revision": "1904-04-22 00:00",
+        "description": "New oid assignments for LocusNetworks switchAgent MIB."
+      },
+      {
+        "revision": "1901-10-09 00:00",
+        "description": "Initial version of this MIB module."
+      },
+      {
+        "revision": "2008-06-22 13:08",
+        "description": "Epon Group MIB"
+      }
+    ]
+  },
+  "lnsProducts": {
+    "name": "lnsProducts",
+    "oid": "1.3.6.1.4.1.7800.1",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "ubiMgmt": {
+    "name": "ubiMgmt",
+    "oid": "1.3.6.1.4.1.7800.2",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "lnsKtEmsAgnt": {
+    "name": "lnsKtEmsAgnt",
+    "oid": "1.3.6.1.4.1.7800.2.1",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "switchAgent": {
+    "name": "switchAgent",
+    "oid": "1.3.6.1.4.1.7800.2.2",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "ubiEponGroupMIB": {
+    "name": "ubiEponGroupMIB",
+    "oid": "1.3.6.1.4.1.7800.2.500",
+    "class": "objectidentity",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/ubiquoss/UBIQUOSS-SMI",
+      "Produced by pysmi-1.1.12 at Thu May 28 07:02:01 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "UBIQUOSS-SMI"
+  }
+}

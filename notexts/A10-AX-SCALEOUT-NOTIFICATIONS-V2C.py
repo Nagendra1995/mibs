@@ -1,0 +1,36 @@
+#
+# PySNMP MIB module A10-AX-SCALEOUT-NOTIFICATIONS-V2C (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/a10/A10-AX-SCALEOUT-NOTIFICATIONS-V2C
+# Produced by pysmi-1.1.12 at Thu May 28 06:54:20 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+axNotification, axLogging = mibBuilder.importSymbols("A10-AX-MIB", "axNotification", "axLogging")
+axNotificationScaleOutTrafficMapType, axNotificationScaleOutNumberOfDevice, axNotificationMsg, axNotificationScaleOutStatus, axNotificationScaleOutDeviceId, axNotifications = mibBuilder.importSymbols("A10-AX-NOTIF-OBJ", "axNotificationScaleOutTrafficMapType", "axNotificationScaleOutNumberOfDevice", "axNotificationMsg", "axNotificationScaleOutStatus", "axNotificationScaleOutDeviceId", "axNotifications")
+ObjectIdentifier, OctetString, Integer = mibBuilder.importSymbols("ASN1", "ObjectIdentifier", "OctetString", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint, ConstraintsUnion, SingleValueConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint", "ConstraintsUnion", "SingleValueConstraint")
+InetAddressType, = mibBuilder.importSymbols("INET-ADDRESS-MIB", "InetAddressType")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+Unsigned32, NotificationType, TimeTicks, ModuleIdentity, Gauge32, Bits, Integer32, MibIdentifier, Counter64, IpAddress, Counter32, iso, ObjectIdentity, MibScalar, MibTable, MibTableRow, MibTableColumn = mibBuilder.importSymbols("SNMPv2-SMI", "Unsigned32", "NotificationType", "TimeTicks", "ModuleIdentity", "Gauge32", "Bits", "Integer32", "MibIdentifier", "Counter64", "IpAddress", "Counter32", "iso", "ObjectIdentity", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn")
+TextualConvention, PhysAddress, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "PhysAddress", "DisplayString")
+axScaleoutNotifications = MibIdentifier((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7))
+axScaleoutVserverTrafficMap = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 1)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"))
+if mibBuilder.loadTexts: axScaleoutVserverTrafficMap.setStatus('current')
+axScaleoutLocalNodeDisabled = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 2)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"))
+if mibBuilder.loadTexts: axScaleoutLocalNodeDisabled.setStatus('current')
+axScaleoutServiceMaster = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 3)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"), ("A10-AX-NOTIF-OBJ", "axNotificationScaleOutDeviceId"), ("A10-AX-NOTIF-OBJ", "axNotificationScaleOutStatus"))
+if mibBuilder.loadTexts: axScaleoutServiceMaster.setStatus('current')
+axScaleoutSingleNodeStatus = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 4)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"), ("A10-AX-NOTIF-OBJ", "axNotificationScaleOutStatus"))
+if mibBuilder.loadTexts: axScaleoutSingleNodeStatus.setStatus('current')
+axScaleoutElection = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 5)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"), ("A10-AX-NOTIF-OBJ", "axNotificationScaleOutNumberOfDevice"))
+if mibBuilder.loadTexts: axScaleoutElection.setStatus('current')
+axScaleoutMasterNodeCallingReelection = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 6)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"))
+if mibBuilder.loadTexts: axScaleoutMasterNodeCallingReelection.setStatus('current')
+axScaleoutNodeStatus = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 7)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"), ("A10-AX-NOTIF-OBJ", "axNotificationScaleOutDeviceId"), ("A10-AX-NOTIF-OBJ", "axNotificationScaleOutStatus"))
+if mibBuilder.loadTexts: axScaleoutNodeStatus.setStatus('current')
+axScaleoutTrafficMapUpdate = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 8)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"), ("A10-AX-NOTIF-OBJ", "axNotificationScaleOutTrafficMapType"))
+if mibBuilder.loadTexts: axScaleoutTrafficMapUpdate.setStatus('current')
+axScaleoutTrafficMapDistribution = NotificationType((1, 3, 6, 1, 4, 1, 22610, 2, 4, 3, 12, 2, 7, 9)).setObjects(("A10-AX-NOTIF-OBJ", "axNotificationMsg"))
+if mibBuilder.loadTexts: axScaleoutTrafficMapDistribution.setStatus('current')
+mibBuilder.exportSymbols("A10-AX-SCALEOUT-NOTIFICATIONS-V2C", axScaleoutTrafficMapDistribution=axScaleoutTrafficMapDistribution, axScaleoutElection=axScaleoutElection, axScaleoutSingleNodeStatus=axScaleoutSingleNodeStatus, axScaleoutLocalNodeDisabled=axScaleoutLocalNodeDisabled, axScaleoutNotifications=axScaleoutNotifications, axScaleoutServiceMaster=axScaleoutServiceMaster, axScaleoutVserverTrafficMap=axScaleoutVserverTrafficMap, axScaleoutMasterNodeCallingReelection=axScaleoutMasterNodeCallingReelection, axScaleoutTrafficMapUpdate=axScaleoutTrafficMapUpdate, axScaleoutNodeStatus=axScaleoutNodeStatus)

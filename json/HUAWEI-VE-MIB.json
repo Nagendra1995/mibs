@@ -1,0 +1,171 @@
+{
+  "imports": {
+    "class": "imports",
+    "HUAWEI-MIB": [
+      "hwDatacomm"
+    ],
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP",
+      "OBJECT-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "TimeTicks",
+      "Integer32",
+      "iso",
+      "Counter32",
+      "Counter64",
+      "Unsigned32",
+      "OBJECT-TYPE",
+      "Gauge32",
+      "NOTIFICATION-TYPE",
+      "MibIdentifier",
+      "Bits",
+      "IpAddress",
+      "OBJECT-IDENTITY",
+      "MODULE-IDENTITY"
+    ],
+    "SNMPv2-TC": [
+      "RowStatus",
+      "DisplayString",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "hwVe": {
+    "name": "hwVe",
+    "oid": "1.3.6.1.4.1.2011.5.25.146",
+    "class": "moduleidentity"
+  },
+  "hwVirtualEthernetMibObjects": {
+    "name": "hwVirtualEthernetMibObjects",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.1",
+    "class": "objectidentity"
+  },
+  "hwVirtualEthernetTable": {
+    "name": "hwVirtualEthernetTable",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.1.1",
+    "nodetype": "table",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "hwVirtualEthernetEntry": {
+    "name": "hwVirtualEthernetEntry",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.1.1.1",
+    "nodetype": "row",
+    "class": "objecttype",
+    "maxaccess": "not-accessible",
+    "indices": [
+      {
+        "module": "HUAWEI-VE-MIB",
+        "object": "hwVirtualEthernetGroupId",
+        "implied": 0
+      }
+    ],
+    "status": "current"
+  },
+  "hwVirtualEthernetGroupId": {
+    "name": "hwVirtualEthernetGroupId",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.1.1.1.1",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "Integer32",
+      "class": "type"
+    },
+    "maxaccess": "not-accessible",
+    "status": "current"
+  },
+  "hwL2VirtualEthernetName": {
+    "name": "hwL2VirtualEthernetName",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.1.1.1.11",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "DisplayString",
+      "class": "type"
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "hwL3VirtualEthernetName": {
+    "name": "hwL3VirtualEthernetName",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.1.1.1.12",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "DisplayString",
+      "class": "type"
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "hwVirtualEthernetGroupRowStatus": {
+    "name": "hwVirtualEthernetGroupRowStatus",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.1.1.1.51",
+    "nodetype": "column",
+    "class": "objecttype",
+    "syntax": {
+      "type": "RowStatus",
+      "class": "type"
+    },
+    "maxaccess": "read-create",
+    "status": "current"
+  },
+  "hwVirtualEthernetConformance": {
+    "name": "hwVirtualEthernetConformance",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.2",
+    "class": "objectidentity"
+  },
+  "hwVirtualEthernetCompliances": {
+    "name": "hwVirtualEthernetCompliances",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.2.2",
+    "class": "objectidentity"
+  },
+  "hwVirtualEthernetCompliance": {
+    "name": "hwVirtualEthernetCompliance",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.2.2.1",
+    "class": "modulecompliance",
+    "modulecompliance": [
+      {
+        "object": "hwVirtualEthernetObjectGroup",
+        "module": "HUAWEI-VE-MIB"
+      }
+    ],
+    "status": "current"
+  },
+  "hwVirtualEthernetGroups": {
+    "name": "hwVirtualEthernetGroups",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.2.1",
+    "class": "objectidentity"
+  },
+  "hwVirtualEthernetObjectGroup": {
+    "name": "hwVirtualEthernetObjectGroup",
+    "oid": "1.3.6.1.4.1.2011.5.25.146.2.1.1",
+    "class": "objectgroup",
+    "objects": [
+      {
+        "module": "HUAWEI-VE-MIB",
+        "object": "hwL2VirtualEthernetName"
+      },
+      {
+        "module": "HUAWEI-VE-MIB",
+        "object": "hwL3VirtualEthernetName"
+      },
+      {
+        "module": "HUAWEI-VE-MIB",
+        "object": "hwVirtualEthernetGroupRowStatus"
+      }
+    ],
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/huawei/HUAWEI-VE-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:44 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "HUAWEI-VE-MIB"
+  }
+}

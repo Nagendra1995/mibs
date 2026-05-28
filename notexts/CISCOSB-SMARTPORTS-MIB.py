@@ -1,0 +1,81 @@
+#
+# PySNMP MIB module CISCOSB-SMARTPORTS-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCOSB-SMARTPORTS-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:23 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+switch001, = mibBuilder.importSymbols("CISCOSB-MIB", "switch001")
+InterfaceIndexOrZero, = mibBuilder.importSymbols("IF-MIB", "InterfaceIndexOrZero")
+EnabledStatus, = mibBuilder.importSymbols("P-BRIDGE-MIB", "EnabledStatus")
+SnmpAdminString, = mibBuilder.importSymbols("SNMP-FRAMEWORK-MIB", "SnmpAdminString")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+ModuleIdentity, TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "ModuleIdentity", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "IpAddress", "MibIdentifier", "Bits")
+TextualConvention, DisplayString, RowStatus = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "DisplayString", "RowStatus")
+rlSmartPorts = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140))
+rlSmartPorts.setRevisions(('2008-07-30 00:00',))
+if mibBuilder.loadTexts: rlSmartPorts.setLastUpdated('200807300000Z')
+if mibBuilder.loadTexts: rlSmartPorts.setOrganization('Cisco Systems, Inc.')
+class MacroType(TextualConvention, Integer32):
+    status = 'current'
+    subtypeSpec = Integer32.subtypeSpec + ConstraintsUnion(SingleValueConstraint(1, 2, 3))
+    namedValues = NamedValues(("rlSmartPortsMacroInterfaceVendorProvided", 1), ("rlSmartPortsMacroGloablVendorProvided", 2), ("rlSmartPortsMacroUserCreated", 3))
+
+class RlSmartPortsMacroName(DisplayString):
+    status = 'current'
+    subtypeSpec = DisplayString.subtypeSpec + ValueSizeConstraint(1, 32)
+
+class RlSmartPortsMacroNameOrZero(DisplayString):
+    status = 'current'
+    subtypeSpec = DisplayString.subtypeSpec + ValueSizeConstraint(0, 32)
+
+rlSmartPortsMacroManageTable = MibTable((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1), )
+if mibBuilder.loadTexts: rlSmartPortsMacroManageTable.setStatus('current')
+rlSmartPortsMacroManageEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1), ).setIndexNames((1, "CISCOSB-SMARTPORTS-MIB", "rlSmartPortsMacroName"))
+if mibBuilder.loadTexts: rlSmartPortsMacroManageEntry.setStatus('current')
+rlSmartPortsMacroName = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1, 1), RlSmartPortsMacroName())
+if mibBuilder.loadTexts: rlSmartPortsMacroName.setStatus('current')
+rlSmartPortsMacroIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1, 2), Integer32()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlSmartPortsMacroIndex.setStatus('current')
+rlSmartPortsMacroType = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1, 3), MacroType()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsMacroType.setStatus('current')
+rlSmartPortsMacroStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1, 4), RowStatus()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlSmartPortsMacroStatus.setStatus('current')
+rlSmartPortsMacroKeywords = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1, 5), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 160))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsMacroKeywords.setStatus('current')
+rlSmartPortsMacroDesc1 = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1, 6), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 160))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsMacroDesc1.setStatus('current')
+rlSmartPortsMacroDesc2 = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 1, 1, 7), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 160))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsMacroDesc2.setStatus('current')
+rlSmartPortsMacroContentTable = MibTable((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 2), )
+if mibBuilder.loadTexts: rlSmartPortsMacroContentTable.setStatus('current')
+rlSmartPortsMacroContentEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 2, 1), ).setIndexNames((0, "CISCOSB-SMARTPORTS-MIB", "rlSmartPortsMacroIndex"), (0, "CISCOSB-SMARTPORTS-MIB", "rlSmartPortsMacroOctetIndex"))
+if mibBuilder.loadTexts: rlSmartPortsMacroContentEntry.setStatus('current')
+rlSmartPortsMacroOctetIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 2, 1, 1), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 19)))
+if mibBuilder.loadTexts: rlSmartPortsMacroOctetIndex.setStatus('current')
+rlSmartPortsMacroText = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 2, 1, 2), SnmpAdminString()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlSmartPortsMacroText.setStatus('current')
+rlSmartPortsMacroDescriptionTable = MibTable((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 3), )
+if mibBuilder.loadTexts: rlSmartPortsMacroDescriptionTable.setStatus('current')
+rlSmartPortsMacroDescriptionEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 3, 1), ).setIndexNames((0, "CISCOSB-SMARTPORTS-MIB", "rlSmartPortsMacroDescriptionIndex"))
+if mibBuilder.loadTexts: rlSmartPortsMacroDescriptionEntry.setStatus('current')
+rlSmartPortsMacroDescriptionIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 3, 1, 1), InterfaceIndexOrZero())
+if mibBuilder.loadTexts: rlSmartPortsMacroDescriptionIndex.setStatus('current')
+rlSmartPortsMacroDescriptionText = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 3, 1, 2), SnmpAdminString()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlSmartPortsMacroDescriptionText.setStatus('current')
+rlSmartPortsMacroDescriptionStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 3, 1, 3), RowStatus()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlSmartPortsMacroDescriptionStatus.setStatus('current')
+rlSmartPortsFreeIndexes = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 4), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsFreeIndexes.setStatus('current')
+rlSmartPortsDiagMacroName = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 5), DisplayString().subtype(subtypeSpec=ValueSizeConstraint(0, 32))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsDiagMacroName.setStatus('current')
+rlSmartPortsDiagLineNumber = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 6), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsDiagLineNumber.setStatus('current')
+rlSmartPortsDiagCommandLine = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 7), SnmpAdminString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: rlSmartPortsDiagCommandLine.setStatus('current')
+rlSmartPortsCondenseMode = MibScalar((1, 3, 6, 1, 4, 1, 9, 6, 1, 101, 140, 8), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2))).clone(namedValues=NamedValues(("enabled", 1), ("disabled", 2))).clone('enabled')).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: rlSmartPortsCondenseMode.setStatus('current')
+mibBuilder.exportSymbols("CISCOSB-SMARTPORTS-MIB", rlSmartPortsMacroKeywords=rlSmartPortsMacroKeywords, rlSmartPortsDiagCommandLine=rlSmartPortsDiagCommandLine, rlSmartPortsMacroContentTable=rlSmartPortsMacroContentTable, MacroType=MacroType, rlSmartPortsMacroDescriptionTable=rlSmartPortsMacroDescriptionTable, rlSmartPortsMacroManageEntry=rlSmartPortsMacroManageEntry, rlSmartPortsMacroDescriptionText=rlSmartPortsMacroDescriptionText, RlSmartPortsMacroName=RlSmartPortsMacroName, rlSmartPortsMacroDesc1=rlSmartPortsMacroDesc1, rlSmartPortsMacroOctetIndex=rlSmartPortsMacroOctetIndex, rlSmartPortsMacroDescriptionStatus=rlSmartPortsMacroDescriptionStatus, rlSmartPortsMacroDesc2=rlSmartPortsMacroDesc2, PYSNMP_MODULE_ID=rlSmartPorts, rlSmartPortsMacroDescriptionIndex=rlSmartPortsMacroDescriptionIndex, rlSmartPortsDiagLineNumber=rlSmartPortsDiagLineNumber, rlSmartPortsCondenseMode=rlSmartPortsCondenseMode, rlSmartPortsFreeIndexes=rlSmartPortsFreeIndexes, RlSmartPortsMacroNameOrZero=RlSmartPortsMacroNameOrZero, rlSmartPortsMacroManageTable=rlSmartPortsMacroManageTable, rlSmartPortsMacroIndex=rlSmartPortsMacroIndex, rlSmartPortsMacroContentEntry=rlSmartPortsMacroContentEntry, rlSmartPortsMacroType=rlSmartPortsMacroType, rlSmartPortsMacroDescriptionEntry=rlSmartPortsMacroDescriptionEntry, rlSmartPortsMacroStatus=rlSmartPortsMacroStatus, rlSmartPortsMacroName=rlSmartPortsMacroName, rlSmartPorts=rlSmartPorts, rlSmartPortsDiagMacroName=rlSmartPortsDiagMacroName, rlSmartPortsMacroText=rlSmartPortsMacroText)

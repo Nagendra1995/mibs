@@ -1,0 +1,46 @@
+#
+# PySNMP MIB module STORMSHIELD-POLICY-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/stormshield/STORMSHIELD-POLICY-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 07:01:34 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+SingleValueConstraint, ConstraintsUnion, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "SingleValueConstraint", "ConstraintsUnion", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+SnmpAdminString, = mibBuilder.importSymbols("SNMP-FRAMEWORK-MIB", "SnmpAdminString")
+ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup")
+Counter32, Unsigned32, ModuleIdentity, Bits, Gauge32, ObjectIdentity, Integer32, IpAddress, MibScalar, MibTable, MibTableRow, MibTableColumn, NotificationType, MibIdentifier, Counter64, iso, TimeTicks = mibBuilder.importSymbols("SNMPv2-SMI", "Counter32", "Unsigned32", "ModuleIdentity", "Bits", "Gauge32", "ObjectIdentity", "Integer32", "IpAddress", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "NotificationType", "MibIdentifier", "Counter64", "iso", "TimeTicks")
+TextualConvention, DisplayString = mibBuilder.importSymbols("SNMPv2-TC", "TextualConvention", "DisplayString")
+stormshieldMIB, = mibBuilder.importSymbols("STORMSHIELD-SMI-MIB", "stormshieldMIB")
+snsPolicy = ModuleIdentity((1, 3, 6, 1, 4, 1, 11256, 1, 8))
+snsPolicy.setRevisions(('2017-02-20 00:00',))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    if mibBuilder.loadTexts: snsPolicy.setRevisionsDescriptions(('Initial',))
+if mibBuilder.loadTexts: snsPolicy.setLastUpdated('201702200000Z')
+if mibBuilder.loadTexts: snsPolicy.setOrganization('Stormshield')
+if mibBuilder.loadTexts: snsPolicy.setContactInfo('Customer Support\n\n         22 rue du Gouverneur General Eboue\n         92130 Issy-les-Moulineaux\n         FRANCE\n\n         Tel: +33 (0)9 69 32 96 29\n         E-mail: support@stormshield.eu\n         http://www.stormshield.eu')
+if mibBuilder.loadTexts: snsPolicy.setDescription('stormshield policies')
+snsPolicyTable = MibTable((1, 3, 6, 1, 4, 1, 11256, 1, 8, 1), )
+if mibBuilder.loadTexts: snsPolicyTable.setStatus('current')
+if mibBuilder.loadTexts: snsPolicyTable.setDescription('List of policies')
+snsPolicyEntry = MibTableRow((1, 3, 6, 1, 4, 1, 11256, 1, 8, 1, 1), ).setIndexNames((0, "STORMSHIELD-POLICY-MIB", "snsPolicyIndex"))
+if mibBuilder.loadTexts: snsPolicyEntry.setStatus('current')
+if mibBuilder.loadTexts: snsPolicyEntry.setDescription('Each entry in the snsPolicyTable holds a set of information (name, active index).')
+snsPolicyIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 11256, 1, 8, 1, 1, 1), Integer32().subtype(subtypeSpec=ValueRangeConstraint(1, 65535))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: snsPolicyIndex.setStatus('current')
+if mibBuilder.loadTexts: snsPolicyIndex.setDescription('A unique value for the table. Its value\n         ranges between 1 and 65535 and may not be contigous.\n         the index has no other meaning but a pure index')
+snsPolicyName = MibTableColumn((1, 3, 6, 1, 4, 1, 11256, 1, 8, 1, 1, 2), SnmpAdminString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: snsPolicyName.setStatus('current')
+if mibBuilder.loadTexts: snsPolicyName.setDescription('Policy name')
+snsPolicySlotName = MibTableColumn((1, 3, 6, 1, 4, 1, 11256, 1, 8, 1, 1, 3), SnmpAdminString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: snsPolicySlotName.setStatus('current')
+if mibBuilder.loadTexts: snsPolicySlotName.setDescription('Slot name')
+snsPolicyActive = MibTableColumn((1, 3, 6, 1, 4, 1, 11256, 1, 8, 1, 1, 4), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: snsPolicyActive.setStatus('current')
+if mibBuilder.loadTexts: snsPolicyActive.setDescription('Index of the currently active slot for the current policy')
+snsPolicySync = MibTableColumn((1, 3, 6, 1, 4, 1, 11256, 1, 8, 1, 1, 5), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: snsPolicySync.setStatus('current')
+if mibBuilder.loadTexts: snsPolicySync.setDescription('Sync')
+mibBuilder.exportSymbols("STORMSHIELD-POLICY-MIB", snsPolicyEntry=snsPolicyEntry, PYSNMP_MODULE_ID=snsPolicy, snsPolicyIndex=snsPolicyIndex, snsPolicyName=snsPolicyName, snsPolicy=snsPolicy, snsPolicyActive=snsPolicyActive, snsPolicySync=snsPolicySync, snsPolicyTable=snsPolicyTable, snsPolicySlotName=snsPolicySlotName)

@@ -1,0 +1,77 @@
+#
+# PySNMP MIB module SL-PORT-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/packetlight/SL-PORT-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 07:00:15 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+ObjectIdentifier, Integer, OctetString = mibBuilder.importSymbols("ASN1", "ObjectIdentifier", "Integer", "OctetString")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint, ConstraintsUnion, SingleValueConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint", "ConstraintsUnion", "SingleValueConstraint")
+InterfaceIndex, = mibBuilder.importSymbols("IF-MIB", "InterfaceIndex")
+slMain, = mibBuilder.importSymbols("SL-MAIN-MIB", "slMain")
+ModuleCompliance, NotificationGroup, ObjectGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ModuleCompliance", "NotificationGroup", "ObjectGroup")
+Counter32, Unsigned32, iso, IpAddress, ModuleIdentity, Counter64, Integer32, NotificationType, Bits, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, MibIdentifier, Gauge32, TimeTicks = mibBuilder.importSymbols("SNMPv2-SMI", "Counter32", "Unsigned32", "iso", "IpAddress", "ModuleIdentity", "Counter64", "Integer32", "NotificationType", "Bits", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "MibIdentifier", "Gauge32", "TimeTicks")
+DisplayString, TruthValue, TextualConvention, RowStatus, TimeStamp, DateAndTime = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TruthValue", "TextualConvention", "RowStatus", "TimeStamp", "DateAndTime")
+slPort = ModuleIdentity((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14))
+if mibBuilder.loadTexts: slPort.setLastUpdated('200101180000Z')
+if mibBuilder.loadTexts: slPort.setOrganization('PacketLight Networks Ltd.')
+if mibBuilder.loadTexts: slPort.setContactInfo('Omri_Viner@PacketLight.com')
+if mibBuilder.loadTexts: slPort.setDescription('This MIB module describes the Leds.')
+class LedColor(TextualConvention, Integer32):
+    description = 'The LED color.'
+    status = 'current'
+    subtypeSpec = Integer32.subtypeSpec + ConstraintsUnion(SingleValueConstraint(1, 2, 3, 4))
+    namedValues = NamedValues(("off", 1), ("red", 2), ("yellow", 3), ("green", 4))
+
+class LedMode(TextualConvention, Integer32):
+    description = 'The LED mode.'
+    status = 'current'
+    subtypeSpec = Integer32.subtypeSpec + ConstraintsUnion(SingleValueConstraint(1, 2, 3))
+    namedValues = NamedValues(("stable", 1), ("fastBlinking", 2), ("slowBlinking", 3))
+
+slPortConfig = MibIdentifier((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1))
+slPortNotification = MibIdentifier((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 2))
+slPortConfigTable = MibTable((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1), )
+if mibBuilder.loadTexts: slPortConfigTable.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigTable.setDescription('This table describe the state of the LEDs.')
+slPortConfigEntry = MibTableRow((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1, 1), ).setIndexNames((0, "SL-PORT-MIB", "slPortConfigIndex"))
+if mibBuilder.loadTexts: slPortConfigEntry.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigEntry.setDescription('An entry in the table correspond to a port of the node.')
+slPortConfigIndex = MibTableColumn((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1, 1, 1), Integer32()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: slPortConfigIndex.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigIndex.setDescription('The Slot Index of the LED. The Slot number for\n        the Shelf led is 0.')
+slPortConfigLedColor = MibTableColumn((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1, 1, 2), LedColor()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: slPortConfigLedColor.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigLedColor.setDescription('The LED color of the port.')
+slPortConfigLedMode = MibTableColumn((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1, 1, 3), LedMode()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: slPortConfigLedMode.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigLedMode.setDescription('The LED mode of the port.')
+slPortConfigChangeType = MibTableColumn((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1, 1, 4), Integer32()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: slPortConfigChangeType.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigChangeType.setDescription('This object is used to change the type of the port.\n        The type value is one of the IANA types.\n        Changing port type should remove all the information related to this port.\n        Such as, ifTable entry, PM info, GFP and VCG entries, current alarms, ...')
+slPortConfigAlarmMask = MibTableColumn((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1, 1, 5), TruthValue()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: slPortConfigAlarmMask.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigAlarmMask.setDescription('This object is used to mask the alarms of the port.')
+slPortConfigLabel = MibTableColumn((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 1, 1, 6), DisplayString()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: slPortConfigLabel.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigLabel.setDescription('This object is the shadow of ifAlias. When the ifAlias\n        of the primary interface of this port is changed, \n        the value of this object should be changed to the same value.')
+slPortConfigLastChange = MibScalar((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 1, 2), TimeTicks()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: slPortConfigLastChange.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigLastChange.setDescription('The value of sysUpTime at last time a slPortConfigTable table\n         was changed.')
+slPortConfigChanged = NotificationType((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 2, 1)).setObjects(("SL-PORT-MIB", "slPortConfigIndex"), ("SL-PORT-MIB", "slPortConfigLedColor"), ("SL-PORT-MIB", "slPortConfigLedMode"), ("SL-PORT-MIB", "slPortConfigChangeType"), ("SL-PORT-MIB", "slPortConfigAlarmMask"), ("SL-PORT-MIB", "slPortConfigLabel"))
+if mibBuilder.loadTexts: slPortConfigChanged.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigChanged.setDescription('An slPortConfigChanged notification is sent\n\t\twhen the state of one of the port is changed.')
+slPortConfigChangedType = NotificationType((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 2, 2)).setObjects(("SL-PORT-MIB", "slPortConfigIndex"), ("SL-PORT-MIB", "slPortConfigChangeType"))
+if mibBuilder.loadTexts: slPortConfigChangedType.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigChangedType.setDescription('An slPortConfigChangedType notification is sent\n\t\twhen the type of one of a port is changed.')
+slPortConfigChangedMask = NotificationType((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 2, 3)).setObjects(("SL-PORT-MIB", "slPortConfigIndex"), ("SL-PORT-MIB", "slPortConfigAlarmMask"))
+if mibBuilder.loadTexts: slPortConfigChangedMask.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigChangedMask.setDescription('An slPortConfigChangedMask notification is sent\n\t\twhen the mask of one of the port is changed.')
+slPortConfigChangedLabel = NotificationType((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 2, 4)).setObjects(("SL-PORT-MIB", "slPortConfigIndex"), ("SL-PORT-MIB", "slPortConfigLabel"))
+if mibBuilder.loadTexts: slPortConfigChangedLabel.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigChangedLabel.setDescription('An slPortConfigChangedLabel notification is sent when the \n\t\tcorresponding object slPortConfigLabel is changed.')
+slPortConfigChangedApsEnabled = NotificationType((1, 3, 6, 1, 4, 1, 4515, 1, 3, 14, 2, 5)).setObjects(("SL-PORT-MIB", "slPortConfigIndex"))
+if mibBuilder.loadTexts: slPortConfigChangedApsEnabled.setStatus('current')
+if mibBuilder.loadTexts: slPortConfigChangedApsEnabled.setDescription('An slPortConfigChangedLabel notification is sent when the \n\t\tcorresponding object slPortConfigApsEnable is changed.')
+mibBuilder.exportSymbols("SL-PORT-MIB", slPortNotification=slPortNotification, slPortConfigChangedType=slPortConfigChangedType, slPortConfigLedMode=slPortConfigLedMode, slPortConfigChanged=slPortConfigChanged, LedMode=LedMode, slPortConfigChangedLabel=slPortConfigChangedLabel, slPortConfigEntry=slPortConfigEntry, slPortConfigAlarmMask=slPortConfigAlarmMask, slPortConfigIndex=slPortConfigIndex, slPortConfigChangedApsEnabled=slPortConfigChangedApsEnabled, slPortConfigTable=slPortConfigTable, slPortConfig=slPortConfig, LedColor=LedColor, slPortConfigLedColor=slPortConfigLedColor, slPort=slPort, slPortConfigLabel=slPortConfigLabel, slPortConfigLastChange=slPortConfigLastChange, slPortConfigChangedMask=slPortConfigChangedMask, slPortConfigChangeType=slPortConfigChangeType, PYSNMP_MODULE_ID=slPort)

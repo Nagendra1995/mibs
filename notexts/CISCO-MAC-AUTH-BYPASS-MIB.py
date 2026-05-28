@@ -1,0 +1,57 @@
+#
+# PySNMP MIB module CISCO-MAC-AUTH-BYPASS-MIB (http://snmplabs.com/pysmi)
+# ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-MAC-AUTH-BYPASS-MIB
+# Produced by pysmi-1.1.12 at Thu May 28 06:56:27 2026
+# On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner
+# Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]
+#
+OctetString, ObjectIdentifier, Integer = mibBuilder.importSymbols("ASN1", "OctetString", "ObjectIdentifier", "Integer")
+NamedValues, = mibBuilder.importSymbols("ASN1-ENUMERATION", "NamedValues")
+ConstraintsUnion, SingleValueConstraint, ValueRangeConstraint, ConstraintsIntersection, ValueSizeConstraint = mibBuilder.importSymbols("ASN1-REFINEMENT", "ConstraintsUnion", "SingleValueConstraint", "ValueRangeConstraint", "ConstraintsIntersection", "ValueSizeConstraint")
+ciscoMgmt, = mibBuilder.importSymbols("CISCO-SMI", "ciscoMgmt")
+ifIndex, = mibBuilder.importSymbols("IF-MIB", "ifIndex")
+ObjectGroup, ModuleCompliance, NotificationGroup = mibBuilder.importSymbols("SNMPv2-CONF", "ObjectGroup", "ModuleCompliance", "NotificationGroup")
+TimeTicks, iso, Counter32, Unsigned32, Gauge32, Counter64, Integer32, MibScalar, MibTable, MibTableRow, MibTableColumn, ObjectIdentity, NotificationType, ModuleIdentity, IpAddress, MibIdentifier, Bits = mibBuilder.importSymbols("SNMPv2-SMI", "TimeTicks", "iso", "Counter32", "Unsigned32", "Gauge32", "Counter64", "Integer32", "MibScalar", "MibTable", "MibTableRow", "MibTableColumn", "ObjectIdentity", "NotificationType", "ModuleIdentity", "IpAddress", "MibIdentifier", "Bits")
+DisplayString, TruthValue, MacAddress, TextualConvention = mibBuilder.importSymbols("SNMPv2-TC", "DisplayString", "TruthValue", "MacAddress", "TextualConvention")
+ciscoMabMIB = ModuleIdentity((1, 3, 6, 1, 4, 1, 9, 9, 654))
+ciscoMabMIB.setRevisions(('2008-04-18 00:00',))
+if mibBuilder.loadTexts: ciscoMabMIB.setLastUpdated('200804180000Z')
+if mibBuilder.loadTexts: ciscoMabMIB.setOrganization('Cisco Systems Inc.')
+cmabNotification = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 654, 0))
+cmabMIBObjects = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 654, 1))
+cmabMIBConformance = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 654, 2))
+cmabInterfaceConfig = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 1))
+cmabSession = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 2))
+cmabIfConfigTable = MibTable((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 1, 1), )
+if mibBuilder.loadTexts: cmabIfConfigTable.setStatus('current')
+cmabIfConfigEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 1, 1, 1), ).setIndexNames((0, "IF-MIB", "ifIndex"))
+if mibBuilder.loadTexts: cmabIfConfigEntry.setStatus('current')
+cmabIfAuthEnabled = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 1, 1, 1, 1), TruthValue()).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: cmabIfAuthEnabled.setStatus('current')
+cmabIfAuthMethod = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 1, 1, 1, 2), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2))).clone(namedValues=NamedValues(("radius", 1), ("eap", 2)))).setMaxAccess("readwrite")
+if mibBuilder.loadTexts: cmabIfAuthMethod.setStatus('current')
+cmabClientInfoTable = MibTable((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 2, 1), )
+if mibBuilder.loadTexts: cmabClientInfoTable.setStatus('current')
+cmabClientInfoEntry = MibTableRow((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 2, 1, 1), ).setIndexNames((0, "IF-MIB", "ifIndex"), (1, "CISCO-MAC-AUTH-BYPASS-MIB", "cmabClientSessionId"))
+if mibBuilder.loadTexts: cmabClientInfoEntry.setStatus('current')
+cmabClientSessionId = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 2, 1, 1, 1), OctetString().subtype(subtypeSpec=ValueSizeConstraint(1, 64)))
+if mibBuilder.loadTexts: cmabClientSessionId.setStatus('current')
+cmabClientMacAddress = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 2, 1, 1, 2), MacAddress()).setMaxAccess("readonly")
+if mibBuilder.loadTexts: cmabClientMacAddress.setStatus('current')
+cmabClientMabState = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 2, 1, 1, 3), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2, 3, 4, 5))).clone(namedValues=NamedValues(("other", 1), ("initialize", 2), ("acquiring", 3), ("authorizing", 4), ("terminate", 5)))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: cmabClientMabState.setStatus('current')
+cmabClientAuthStatus = MibTableColumn((1, 3, 6, 1, 4, 1, 9, 9, 654, 1, 2, 1, 1, 4), Integer32().subtype(subtypeSpec=ConstraintsUnion(SingleValueConstraint(1, 2))).clone(namedValues=NamedValues(("authorized", 1), ("unauthorized", 2)))).setMaxAccess("readonly")
+if mibBuilder.loadTexts: cmabClientAuthStatus.setStatus('current')
+cmabMIBCompliances = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 654, 2, 1))
+cmabCompliance = ModuleCompliance((1, 3, 6, 1, 4, 1, 9, 9, 654, 2, 1, 1)).setObjects(("CISCO-MAC-AUTH-BYPASS-MIB", "cmabIfConfigGroup"), ("CISCO-MAC-AUTH-BYPASS-MIB", "cmabClientInfoGroup"))
+
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    cmabCompliance = cmabCompliance.setStatus('current')
+cmabMIBGroups = MibIdentifier((1, 3, 6, 1, 4, 1, 9, 9, 654, 2, 2))
+cmabIfConfigGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 9, 9, 654, 2, 2, 1)).setObjects(("CISCO-MAC-AUTH-BYPASS-MIB", "cmabIfAuthEnabled"), ("CISCO-MAC-AUTH-BYPASS-MIB", "cmabIfAuthMethod"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    cmabIfConfigGroup = cmabIfConfigGroup.setStatus('current')
+cmabClientInfoGroup = ObjectGroup((1, 3, 6, 1, 4, 1, 9, 9, 654, 2, 2, 2)).setObjects(("CISCO-MAC-AUTH-BYPASS-MIB", "cmabClientMacAddress"), ("CISCO-MAC-AUTH-BYPASS-MIB", "cmabClientMabState"), ("CISCO-MAC-AUTH-BYPASS-MIB", "cmabClientAuthStatus"))
+if getattr(mibBuilder, 'version', (0, 0, 0)) > (4, 4, 0):
+    cmabClientInfoGroup = cmabClientInfoGroup.setStatus('current')
+mibBuilder.exportSymbols("CISCO-MAC-AUTH-BYPASS-MIB", cmabClientInfoGroup=cmabClientInfoGroup, cmabIfConfigTable=cmabIfConfigTable, ciscoMabMIB=ciscoMabMIB, cmabMIBObjects=cmabMIBObjects, cmabIfAuthMethod=cmabIfAuthMethod, cmabMIBGroups=cmabMIBGroups, cmabIfConfigGroup=cmabIfConfigGroup, cmabSession=cmabSession, cmabInterfaceConfig=cmabInterfaceConfig, cmabClientMabState=cmabClientMabState, cmabCompliance=cmabCompliance, cmabMIBCompliances=cmabMIBCompliances, PYSNMP_MODULE_ID=ciscoMabMIB, cmabIfAuthEnabled=cmabIfAuthEnabled, cmabClientSessionId=cmabClientSessionId, cmabClientAuthStatus=cmabClientAuthStatus, cmabClientMacAddress=cmabClientMacAddress, cmabIfConfigEntry=cmabIfConfigEntry, cmabClientInfoTable=cmabClientInfoTable, cmabClientInfoEntry=cmabClientInfoEntry, cmabMIBConformance=cmabMIBConformance, cmabNotification=cmabNotification)

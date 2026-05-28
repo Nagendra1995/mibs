@@ -1,0 +1,99 @@
+{
+  "imports": {
+    "class": "imports",
+    "SNMPv2-CONF": [
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "mib-2",
+      "Counter32",
+      "Counter64",
+      "Gauge32",
+      "Bits",
+      "TimeTicks",
+      "NOTIFICATION-TYPE",
+      "MibIdentifier",
+      "Integer32",
+      "iso",
+      "IpAddress",
+      "MODULE-IDENTITY",
+      "OBJECT-TYPE",
+      "Unsigned32",
+      "OBJECT-IDENTITY"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "bgp4V2TC": {
+    "name": "bgp4V2TC",
+    "oid": "1.3.6.1.2.1.100",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2010-02-01 00:00",
+        "description": "Initial version."
+      }
+    ]
+  },
+  "Bgp4V2IdentifierTC": {
+    "name": "Bgp4V2IdentifierTC",
+    "class": "textualconvention",
+    "type": {
+      "type": "OCTET STRING",
+      "class": "type",
+      "constraints": {
+        "size": [
+          {
+            "min": 4,
+            "max": 4
+          }
+        ]
+      }
+    },
+    "displayhint": "1d.",
+    "status": "current"
+  },
+  "Bgp4V2AddressFamilyIdentifierTC": {
+    "name": "Bgp4V2AddressFamilyIdentifierTC",
+    "class": "textualconvention",
+    "type": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "ipv4": 1,
+          "ipv6": 2
+        }
+      }
+    },
+    "status": "current"
+  },
+  "Bgp4V2SubsequentAddressFamilyIdentifierTC": {
+    "name": "Bgp4V2SubsequentAddressFamilyIdentifierTC",
+    "class": "textualconvention",
+    "type": {
+      "type": "INTEGER",
+      "class": "type",
+      "constraints": {
+        "enumeration": {
+          "unicast": 1,
+          "multicast": 2,
+          "mpls": 4
+        }
+      }
+    },
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/standard/ietf/BGP4V2-TC-MIB",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:54:14 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "BGP4V2-TC-MIB"
+  }
+}

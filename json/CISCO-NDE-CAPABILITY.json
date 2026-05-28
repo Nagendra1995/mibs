@@ -1,0 +1,82 @@
+{
+  "imports": {
+    "class": "imports",
+    "CISCO-SMI": [
+      "ciscoAgentCapability"
+    ],
+    "SNMPv2-CONF": [
+      "AGENT-CAPABILITIES",
+      "NOTIFICATION-GROUP",
+      "MODULE-COMPLIANCE"
+    ],
+    "SNMPv2-SMI": [
+      "MibIdentifier",
+      "Counter64",
+      "iso",
+      "OBJECT-IDENTITY",
+      "IpAddress",
+      "Gauge32",
+      "OBJECT-TYPE",
+      "Counter32",
+      "Integer32",
+      "NOTIFICATION-TYPE",
+      "Unsigned32",
+      "TimeTicks",
+      "MODULE-IDENTITY",
+      "Bits"
+    ],
+    "SNMPv2-TC": [
+      "TEXTUAL-CONVENTION",
+      "DisplayString"
+    ]
+  },
+  "ciscoNdeCapability": {
+    "name": "ciscoNdeCapability",
+    "oid": "1.3.6.1.4.1.9.7.328",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2010-11-04 00:00",
+        "description": "Added agent capability object ciscoNdeCapV12R0250SYPCat6kPfc4."
+      },
+      {
+        "revision": "2004-01-27 00:00",
+        "description": "Added agent capability object ciscoNdeCapCatOSV08R0301."
+      },
+      {
+        "revision": "2003-08-26 00:00",
+        "description": "Initial version of this MIB module."
+      }
+    ]
+  },
+  "ciscoNdeCapabilityV12R0119E": {
+    "name": "ciscoNdeCapabilityV12R0119E",
+    "oid": "1.3.6.1.4.1.9.7.328.1",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.1(19E) on Catalyst 6000/6500 \n                    and Cisco 7600 series devices.",
+    "status": "current"
+  },
+  "ciscoNdeCapCatOSV08R0301": {
+    "name": "ciscoNdeCapCatOSV08R0301",
+    "oid": "1.3.6.1.4.1.9.7.328.2",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco CatOS 8.3(1) on Catalyst 6000/6500 \n                    and Cisco 7600 series devices.",
+    "status": "current"
+  },
+  "ciscoNdeCapV12R0250SYPCat6kPfc4": {
+    "name": "ciscoNdeCapV12R0250SYPCat6kPfc4",
+    "oid": "1.3.6.1.4.1.9.7.328.3",
+    "class": "agentcapabilities",
+    "productrelease": "Cisco IOS 12.2(50)SY on Catalyst 6000/6500 \n                    series devices with PFC4 card.",
+    "status": "current"
+  },
+  "meta": {
+    "comments": [
+      "ASN.1 source file:///home/runner/work/mibs/mibs/src/vendor/cisco/CISCO-NDE-CAPABILITY",
+      "Produced by pysmi-1.1.12 at Thu May 28 06:58:38 2026",
+      "On host runnervmg397c platform Linux version 6.17.0-1013-azure by user runner",
+      "Using Python version 3.11.15 (main, Mar  3 2026, 16:10:12) [GCC 13.3.0]"
+    ],
+    "module": "CISCO-NDE-CAPABILITY"
+  }
+}
